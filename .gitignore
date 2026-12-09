@@ -1,0 +1,44 @@
+# Gradle / build
+.gradle/
+.kotlin/
+build/
+**/build/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+outputs/
+
+# Local configuration and secrets — never commit
+local.properties
+signing.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+.env
+.env.*
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Emulator images / AVDs
+*.avd/
+*.img
+*.qcow2
+
+# Test environment runtime data (generated certs, keys, volumes)
+tools/test-env/data/
+tools/test-env/certs/
+tools/test-env/keys/
+tools/test-env/volumes/
+
+# Baseline profile / screenshot test intermediates
+**/roborazzi-out/

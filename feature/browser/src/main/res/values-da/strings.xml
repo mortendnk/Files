@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browser_undo">Fortryd</string>
+    <string name="browser_no_app">Ingen app kan åbne denne fil.</string>
+    <string name="browser_cannot_open">Mappen kan ikke åbnes</string>
+    <string name="browser_retry">Prøv igen</string>
+    <string name="browser_no_results">Ingen matchende filer</string>
+    <string name="browser_empty">Denne mappe er tom</string>
+    <string name="browser_root">Rod</string>
+    <string name="browser_open_menu">Åbn navigation</string>
+    <string name="browser_search">Søg</string>
+    <string name="browser_view_grid">Vis som gitter</string>
+    <string name="browser_view_list">Vis som liste</string>
+    <string name="browser_sort">Sortér</string>
+    <string name="browser_folders_first">Mapper først</string>
+    <string name="browser_more">Flere muligheder</string>
+    <string name="browser_show_hidden">Vis skjulte filer</string>
+    <string name="browser_add_bookmark">Tilføj bogmærke</string>
+    <string name="browser_remove_bookmark">Fjern bogmærke</string>
+    <string name="browser_new_tab">Ny fane</string>
+    <string name="browser_forward">Frem</string>
+    <string name="browser_select_all">Vælg alle</string>
+    <string name="browser_invert_selection">Omvend markering</string>
+    <string name="browser_folder_properties">Mappeegenskaber</string>
+    <string name="browser_sort_name">Navn</string>
+    <string name="browser_sort_size">Størrelse</string>
+    <string name="browser_sort_modified">Ændringsdato</string>
+    <string name="browser_sort_type">Type</string>
+    <string name="browser_clear_selection">Ryd markering</string>
+    <string name="browser_copy">Kopiér</string>
+    <string name="browser_cut">Klip</string>
+    <string name="browser_delete">Slet</string>
+    <string name="browser_delete_forever">Slet permanent</string>
+    <string name="browser_delete_forever_ellipsis">Slet permanent…</string>
+    <string name="browser_share">Del</string>
+    <string name="browser_rename">Omdøb</string>
+    <string name="browser_batch_rename">Omdøb alle</string>
+    <string name="browser_properties">Egenskaber</string>
+    <string name="browser_close_search">Luk søgning</string>
+    <string name="browser_search_hint">Søg i %1$s</string>
+    <string name="browser_search_here">Denne mappe</string>
+    <string name="browser_search_subfolders">Inklusive undermapper</string>
+    <string name="browser_close_tab">Luk fane</string>
+    <string name="browser_clear_clipboard">Ryd udklipsholder</string>
+    <string name="browser_new_file">Ny fil</string>
+    <string name="browser_new_folder">Ny mappe</string>
+    <string name="browser_create">Opret</string>
+    <string name="browser_selected_state">valgt</string>
+    <string name="browser_select">Vælg</string>
+    <string name="browser_actions_for">Handlinger for %1$s</string>
+    <string name="browser_cancelled">Annulleret</string>
+    <string name="browser_cannot_share">Denne fil kan ikke deles herfra.</string>
+    <string name="browser_cannot_share_folders">Mapper kan ikke deles. Vælg filer i stedet.</string>
+    <string name="browser_trash_fallback_title">Kan ikke flyttes til papirkurven</string>
+    <string name="browser_keep">Behold</string>
+    <string name="browser_name_invalid">Navne må ikke indeholde “/” og må ikke være “.” eller “..”.</string>
+    <string name="browser_name_exists">Et element med dette navn findes allerede.</string>
+    <string name="browser_name">Navn</string>
+    <string name="browser_ok">OK</string>
+    <string name="browser_cancel">Annuller</string>
+    <string name="browser_delete_forever_title">Slet permanent?</string>
+    <string name="browser_calculating">beregner…</string>
+    <string name="browser_batch_pattern">Mønster</string>
+    <string name="browser_batch_replace">Søg og erstat</string>
+    <string name="browser_batch_pattern_help">{name} = gammelt navn, {n} = nummer, {ext} = filtype</string>
+    <string name="browser_batch_find">Søg</string>
+    <string name="browser_batch_replace_with">Erstat med</string>
+    <string name="browser_batch_invalid">Nogle nye navne er ugyldige eller ens.</string>
+    <string name="browser_open_with">Åbn med…</string>
+    <string name="browser_add_to_home">Føj til startskærm</string>
+    <string name="browser_conflict_title">Filen findes allerede</string>
+    <string name="browser_conflict_message">“%1$s” findes allerede på destinationen.</string>
+    <string name="browser_conflict_existing">Eksisterende: %1$s</string>
+    <string name="browser_conflict_new">Ny: %1$s</string>
+    <string name="browser_conflict_apply_all">Anvend på alle</string>
+    <string name="browser_conflict_skip">Spring over</string>
+    <string name="browser_conflict_keep_both">Behold begge</string>
+    <string name="browser_conflict_replace">Erstat</string>
+    <plurals name="browser_copied">
+        <item quantity="one">%d element kopieret</item>
+        <item quantity="other">%d elementer kopieret</item>
+    </plurals>
+    <plurals name="browser_moved">
+        <item quantity="one">%d element flyttet</item>
+        <item quantity="other">%d elementer flyttet</item>
+    </plurals>
+    <plurals name="browser_deleted">
+        <item quantity="one">%d element slettet permanent</item>
+        <item quantity="other">%d elementer slettet permanent</item>
+    </plurals>
+    <plurals name="browser_copied_to_clipboard">
+        <item quantity="one">%d element klar til indsættelse</item>
+        <item quantity="other">%d elementer klar til indsættelse</item>
+    </plurals>
+    <plurals name="browser_cut_to_clipboard">
+        <item quantity="one">%d element klar til flytning</item>
+        <item quantity="other">%d elementer klar til flytning</item>
+    </plurals>
+    <plurals name="browser_moved_to_trash">
+        <item quantity="one">%d element flyttet til papirkurven</item>
+        <item quantity="other">%d elementer flyttet til papirkurven</item>
+    </plurals>
+    <plurals name="browser_restored">
+        <item quantity="one">%d element gendannet</item>
+        <item quantity="other">%d elementer gendannet</item>
+    </plurals>
+    <plurals name="browser_selected">
+        <item quantity="one">%d valgt</item>
+        <item quantity="other">%d valgt</item>
+    </plurals>
+    <plurals name="browser_move_here">
+        <item quantity="one">Flyt %d element hertil</item>
+        <item quantity="other">Flyt %d elementer hertil</item>
+    </plurals>
+    <plurals name="browser_paste_here">
+        <item quantity="one">Indsæt %d element her</item>
+        <item quantity="other">Indsæt %d elementer her</item>
+    </plurals>
+    <plurals name="browser_trash_fallback_message">
+        <item quantity="one">%d fil er ikke registreret af systemet og kan ikke flyttes til papirkurven. Slet den permanent i stedet?</item>
+        <item quantity="other">%d filer er ikke registreret af systemet og kan ikke flyttes til papirkurven. Slet dem permanent i stedet?</item>
+    </plurals>
+    <plurals name="browser_delete_forever_message">
+        <item quantity="one">%1$d element (%2$s) slettes permanent. Det kan ikke fortrydes.</item>
+        <item quantity="other">%1$d elementer (%2$s) slettes permanent. Det kan ikke fortrydes.</item>
+    </plurals>
+</resources>

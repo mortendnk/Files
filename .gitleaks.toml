@@ -1,0 +1,9 @@
+title = "files gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Obvious test dummies and generated test material"
+regexes = ['''testpass''']
+paths = ['''gradle/wrapper/gradle-wrapper\.jar''']

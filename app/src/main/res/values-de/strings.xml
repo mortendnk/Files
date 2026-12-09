@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dateien</string>
+    <string name="access_title">Zugriff auf deine Dateien erlauben</string>
+    <string name="access_message">Um alle Dateien auf diesem Gerät anzuzeigen, zu kopieren und zu ordnen, braucht Dateien die Berechtigung „Zugriff auf alle Dateien“. Deine Dateien verlassen das Gerät nur, wenn du sie teilst oder mit deinen eigenen Servern verbindest.</string>
+    <string name="access_grant">Zugriff erlauben</string>
+    <string name="drawer_storage">Speicher</string>
+    <string name="drawer_free_of">%1$s von %2$s frei</string>
+    <string name="drawer_folders">Ordner</string>
+    <string name="drawer_bookmarks">Lesezeichen</string>
+    <string name="drawer_trash">Papierkorb</string>
+    <string name="drawer_cleanup">Aufräumen</string>
+    <string name="drawer_connections">Netzwerk</string>
+    <string name="drawer_settings">Einstellungen</string>
+    <string name="folder_downloads">Downloads</string>
+    <string name="folder_camera">Kamera</string>
+    <string name="folder_pictures">Bilder</string>
+    <string name="folder_documents">Dokumente</string>
+    <string name="folder_music">Musik</string>
+    <string name="folder_movies">Filme</string>
+</resources>

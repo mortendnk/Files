@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browser_undo">Rückgängig</string>
+    <string name="browser_no_app">Keine App kann diese Datei öffnen.</string>
+    <string name="browser_cannot_open">Ordner kann nicht geöffnet werden</string>
+    <string name="browser_retry">Erneut versuchen</string>
+    <string name="browser_no_results">Keine passenden Dateien</string>
+    <string name="browser_empty">Dieser Ordner ist leer</string>
+    <string name="browser_root">Stammverzeichnis</string>
+    <string name="browser_open_menu">Navigation öffnen</string>
+    <string name="browser_search">Suchen</string>
+    <string name="browser_view_grid">Als Raster anzeigen</string>
+    <string name="browser_view_list">Als Liste anzeigen</string>
+    <string name="browser_sort">Sortieren</string>
+    <string name="browser_folders_first">Ordner zuerst</string>
+    <string name="browser_more">Weitere Optionen</string>
+    <string name="browser_show_hidden">Versteckte Dateien anzeigen</string>
+    <string name="browser_add_bookmark">Lesezeichen hinzufügen</string>
+    <string name="browser_remove_bookmark">Lesezeichen entfernen</string>
+    <string name="browser_new_tab">Neuer Tab</string>
+    <string name="browser_forward">Vorwärts</string>
+    <string name="browser_select_all">Alle auswählen</string>
+    <string name="browser_invert_selection">Auswahl umkehren</string>
+    <string name="browser_folder_properties">Ordnereigenschaften</string>
+    <string name="browser_sort_name">Name</string>
+    <string name="browser_sort_size">Größe</string>
+    <string name="browser_sort_modified">Änderungsdatum</string>
+    <string name="browser_sort_type">Typ</string>
+    <string name="browser_clear_selection">Auswahl aufheben</string>
+    <string name="browser_copy">Kopieren</string>
+    <string name="browser_cut">Ausschneiden</string>
+    <string name="browser_delete">Löschen</string>
+    <string name="browser_delete_forever">Endgültig löschen</string>
+    <string name="browser_delete_forever_ellipsis">Endgültig löschen…</string>
+    <string name="browser_share">Teilen</string>
+    <string name="browser_rename">Umbenennen</string>
+    <string name="browser_batch_rename">Alle umbenennen</string>
+    <string name="browser_properties">Eigenschaften</string>
+    <string name="browser_close_search">Suche schließen</string>
+    <string name="browser_search_hint">In %1$s suchen</string>
+    <string name="browser_search_here">Dieser Ordner</string>
+    <string name="browser_search_subfolders">Mit Unterordnern</string>
+    <string name="browser_close_tab">Tab schließen</string>
+    <string name="browser_clear_clipboard">Zwischenablage leeren</string>
+    <string name="browser_new_file">Neue Datei</string>
+    <string name="browser_new_folder">Neuer Ordner</string>
+    <string name="browser_create">Erstellen</string>
+    <string name="browser_selected_state">ausgewählt</string>
+    <string name="browser_select">Auswählen</string>
+    <string name="browser_actions_for">Aktionen für %1$s</string>
+    <string name="browser_cancelled">Abgebrochen</string>
+    <string name="browser_cannot_share">Diese Datei kann von hier aus nicht geteilt werden.</string>
+    <string name="browser_cannot_share_folders">Ordner können nicht geteilt werden. Bitte Dateien auswählen.</string>
+    <string name="browser_trash_fallback_title">Kann nicht in den Papierkorb</string>
+    <string name="browser_keep">Behalten</string>
+    <string name="browser_name_invalid">Namen dürfen kein „/“ enthalten und nicht „.“ oder „..“ sein.</string>
+    <string name="browser_name_exists">Ein Element mit diesem Namen existiert bereits.</string>
+    <string name="browser_name">Name</string>
+    <string name="browser_ok">OK</string>
+    <string name="browser_cancel">Abbrechen</string>
+    <string name="browser_delete_forever_title">Endgültig löschen?</string>
+    <string name="browser_calculating">wird berechnet…</string>
+    <string name="browser_batch_pattern">Muster</string>
+    <string name="browser_batch_replace">Suchen &amp; ersetzen</string>
+    <string name="browser_batch_pattern_help">{name} = alter Name, {n} = Nummer, {ext} = Endung</string>
+    <string name="browser_batch_find">Suchen</string>
+    <string name="browser_batch_replace_with">Ersetzen durch</string>
+    <string name="browser_batch_invalid">Einige neue Namen sind ungültig oder doppelt.</string>
+    <string name="browser_open_with">Öffnen mit…</string>
+    <string name="browser_add_to_home">Zum Startbildschirm hinzufügen</string>
+    <string name="browser_conflict_title">Datei existiert bereits</string>
+    <string name="browser_conflict_message">„%1$s“ existiert bereits am Ziel.</string>
+    <string name="browser_conflict_existing">Vorhanden: %1$s</string>
+    <string name="browser_conflict_new">Neu: %1$s</string>
+    <string name="browser_conflict_apply_all">Für alle übernehmen</string>
+    <string name="browser_conflict_skip">Überspringen</string>
+    <string name="browser_conflict_keep_both">Beide behalten</string>
+    <string name="browser_conflict_replace">Ersetzen</string>
+    <plurals name="browser_copied">
+        <item quantity="one">%d Element kopiert</item>
+        <item quantity="other">%d Elemente kopiert</item>
+    </plurals>
+    <plurals name="browser_moved">
+        <item quantity="one">%d Element verschoben</item>
+        <item quantity="other">%d Elemente verschoben</item>
+    </plurals>
+    <plurals name="browser_deleted">
+        <item quantity="one">%d Element endgültig gelöscht</item>
+        <item quantity="other">%d Elemente endgültig gelöscht</item>
+    </plurals>
+    <plurals name="browser_copied_to_clipboard">
+        <item quantity="one">%d Element zum Einfügen bereit</item>
+        <item quantity="other">%d Elemente zum Einfügen bereit</item>
+    </plurals>
+    <plurals name="browser_cut_to_clipboard">
+        <item quantity="one">%d Element zum Verschieben bereit</item>
+        <item quantity="other">%d Elemente zum Verschieben bereit</item>
+    </plurals>
+    <plurals name="browser_moved_to_trash">
+        <item quantity="one">%d Element in den Papierkorb verschoben</item>
+        <item quantity="other">%d Elemente in den Papierkorb verschoben</item>
+    </plurals>
+    <plurals name="browser_restored">
+        <item quantity="one">%d Element wiederhergestellt</item>
+        <item quantity="other">%d Elemente wiederhergestellt</item>
+    </plurals>
+    <plurals name="browser_selected">
+        <item quantity="one">%d ausgewählt</item>
+        <item quantity="other">%d ausgewählt</item>
+    </plurals>
+    <plurals name="browser_move_here">
+        <item quantity="one">%d Element hierher verschieben</item>
+        <item quantity="other">%d Elemente hierher verschieben</item>
+    </plurals>
+    <plurals name="browser_paste_here">
+        <item quantity="one">%d Element hier einfügen</item>
+        <item quantity="other">%d Elemente hier einfügen</item>
+    </plurals>
+    <plurals name="browser_trash_fallback_message">
+        <item quantity="one">%d Datei ist nicht vom System erfasst und kann nicht in den Papierkorb. Stattdessen endgültig löschen?</item>
+        <item quantity="other">%d Dateien sind nicht vom System erfasst und können nicht in den Papierkorb. Stattdessen endgültig löschen?</item>
+    </plurals>
+    <plurals name="browser_delete_forever_message">
+        <item quantity="one">%1$d Element (%2$s) wird endgültig gelöscht. Das kann nicht rückgängig gemacht werden.</item>
+        <item quantity="other">%1$d Elemente (%2$s) werden endgültig gelöscht. Das kann nicht rückgängig gemacht werden.</item>
+    </plurals>
+</resources>

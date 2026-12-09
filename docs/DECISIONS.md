@@ -1,0 +1,88 @@
+# Decisions, assumptions and deviations
+
+Newest first within each section. Each entry: decision — reason — consequence.
+
+## Platform and toolchain
+
+- **minSdk 26 (Android 8.0)**, up from 23 in Material Files. Reason: `java.nio.file` is part of the
+  platform from API 26, which removes the need for the `retrofile` backport and most of the JNI syscall
+  layer; adaptive icons are native. Consequence: Android 6/7 devices are not supported (<1 % of active
+  devices in 2026).
+- **targetSdk 36, compileSdk 37 (minor 2)**. compileSdk 37.2 is required by `libarchive` 1.1.7. targetSdk
+  stays at 36 like Material Files, because API 37 introduces the `ACCESS_LOCAL_NETWORK` runtime
+  permission flow that is not implemented yet (see PROGRESS open points).
+- **Kotlin 2.4.21** instead of 2.5.0. Reason: Hilt 2.61 (latest) cannot read Kotlin 2.5 metadata
+  ("maximum supported version is 2.4.0"). Revisit when Hilt supports 2.5.
+- **AGP 9.5.3, Gradle 9.9.3, JDK 21 toolchain, bytecode target 17.** AGP 9 has built-in Kotlin support, so
+  no `kotlin-android` plugin is applied.
+- **Shared Android config in the root `build.gradle.kts`** (`subprojects { pluginManager.withPlugin(...) }`)
+  instead of convention plugins in `build-logic`. Reason: one readable place, fewer moving parts with the
+  new AGP 9 DSL. Consequence: modules only declare plugins, namespace and dependencies.
+- **Versioning from git tags**: `vMAJOR.MINOR.PATCH` → `versionName`, `versionCode = MAJOR*10000 +
+  MINOR*100 + PATCH`. Untagged builds are `0.0.1-dev` / code 1.
+- **Reproducibility**: `dependenciesInfo` disabled (F-Droid requirement), `vcsInfo` disabled for release,
+  fixed dependency versions in the version catalog, no build timestamps.
+
+## File system layer
+
+- **New provider API instead of the java.nio SPI.** Material Files implements each provider as a
+  `java.nio.file.spi.FileSystemProvider` on top of `retrofile`, with Parcelable paths, custom byte strings and
+  watch services (~25 000 lines). The rewrite keeps the providers' functionality and protocol knowledge but
+  puts them behind a small Kotlin interface (`core:filesystem` `FileSystem`: suspend functions, `FsPath`,
+  `FsException`). Reason: the SPI forces blocking calls, leaks provider types, makes cancellation and
+  resource cleanup hard to guarantee, and duplicates tree logic (copy/move/delete) per provider. Now tree
+  operations, conflict handling, progress, cancellation and atomic writes live once in `FileOperations` and
+  are covered by one contract test suite that every provider must pass.
+- **`FsPath` is a plain string path + file system id**, not `java.nio.file.Path`. Works for SMB (no POSIX
+  root), serializes losslessly into navigation routes and the database.
+- **Atomic writes for every provider**: content is written to `.files-partial-<random>-<name>` in the target
+  folder and renamed afterwards; on error or cancellation the temp file is deleted in a `NonCancellable`
+  block. Stronger than "atomic only when overwriting" from the task: a cancelled copy never leaves a file
+  under the final name.
+- **Local provider uses platform java.nio.file**, no JNI. `Files.copy` is not used for copying because it is
+  neither cancellable nor reports progress; bytes are streamed in 256 KiB chunks.
+- **MediaStore is updated after local writes** through a `LocalChangeListener` (MediaScannerConnection) that
+  the provider calls after closing a written file, deleting or renaming.
+- **Local contract tests need a POSIX host.** They run in CI (Linux) and as instrumented tests; on a Windows
+  dev machine they are skipped. An `InMemoryFileSystem` passes the same contract and backs unit tests of the
+  upper layers.
+
+## Storage, trash and deletion
+
+- **All-files access (`MANAGE_EXTERNAL_STORAGE`)** is requested at first start with an explanation screen. A
+  general purpose file manager cannot work with scoped storage alone. Distribution is sideload/F-Droid,
+  where this permission is allowed.
+- **System trash only on API 30+.** On API 26–29 there is no system trash; only "Delete permanently" (with
+  confirmation) is offered there.
+- **Trashed files stay physically in their folder** (MediaStore renames them to `.trashed-<expiry>-<name>`).
+  Therefore a trashed folder is only removed when it is really empty; a folder that still holds trashed
+  files is kept, because deleting it would destroy the trashed files. Before restoring, missing original
+  folders are recreated so MediaStore can move files back.
+- **FileProvider with `root-path`** for sharing local files: a file manager shares arbitrary user-picked
+  files. Every URI still needs an explicit per-intent grant; the provider is not exported.
+
+## Dependencies (why each one is here)
+
+| Dependency | Why |
+|---|---|
+| AndroidX Core, Activity, Lifecycle, Navigation Compose | Platform standard for Compose apps, typed routes via kotlinx.serialization |
+| Compose BOM, Material 3, Material 3 Adaptive, material-icons-extended | UI toolkit required by the task; adaptive layouts for tablets/foldables |
+| Hilt (+ androidx.hilt navigation) | Dependency injection required by the task |
+| Room | Bookmarks, connections, known host keys/certificates, photo hash cache |
+| DataStore Preferences | Settings (task requirement) |
+| kotlinx.coroutines, kotlinx.serialization | Async model; typed navigation routes and JSON options |
+| Coil 3 (+ gif, svg, video) | Image loading and thumbnails with disk cache; well maintained |
+| desugar_jdk_libs | java.time and newer JDK APIs on API 26 |
+| smbj | SMB2/3 client (as in Material Files), pure Java |
+| sshj + BouncyCastle (jdk18on) | SFTP with modern algorithms (ed25519, rsa-sha2) |
+| commons-net | FTP/FTPS client |
+| OkHttp | HTTP for WebDAV |
+| libsu (JitPack, restricted to its group) | Root shell, as in Material Files; only used when root is enabled |
+| libarchive (Hai Zhang's Android binding) | Archive formats incl. 7z, RAR (read), ZSTD, XZ |
+| JUnit 4, Truth, Turbine, Robolectric, kotlinx-coroutines-test | Testing |
+| Apache MINA SSHD, Apache FtpServer, OkHttp MockWebServer (test only) | Embedded servers so provider contract tests also run without Docker |
+
+Removed compared to Material Files: Firebase Analytics/Crashlytics (`NONFREE`), `ftpserver-core` and
+`mina-core` (FTP server feature dropped), `retrofile` (minSdk 26), PhotoView, subsampling-scale-image-view,
+advrecyclerview, speed-dial, preferencex, LicensesDialog, insetter and other View-system libraries (UI is
+Compose now), Guava (not needed by the new code).

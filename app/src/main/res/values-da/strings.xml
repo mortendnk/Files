@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Filer</string>
+    <string name="access_title">Giv adgang til dine filer</string>
+    <string name="access_message">For at gennemse, kopiere og organisere alle filer på enheden skal Filer have tilladelsen “Adgang til alle filer”. Dine filer forlader kun enheden, hvis du deler dem eller forbinder til dine egne servere.</string>
+    <string name="access_grant">Giv adgang</string>
+    <string name="drawer_storage">Lager</string>
+    <string name="drawer_free_of">%1$s ledig af %2$s</string>
+    <string name="drawer_folders">Mapper</string>
+    <string name="drawer_bookmarks">Bogmærker</string>
+    <string name="drawer_trash">Papirkurv</string>
+    <string name="drawer_cleanup">Ryd op</string>
+    <string name="drawer_connections">Netværk</string>
+    <string name="drawer_settings">Indstillinger</string>
+    <string name="folder_downloads">Overførsler</string>
+    <string name="folder_camera">Kamera</string>
+    <string name="folder_pictures">Billeder</string>
+    <string name="folder_documents">Dokumenter</string>
+    <string name="folder_music">Musik</string>
+    <string name="folder_movies">Film</string>
+</resources>

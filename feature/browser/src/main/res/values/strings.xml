@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browser_undo">Undo</string>
+    <string name="browser_no_app">No app can open this file.</string>
+    <string name="browser_cannot_open">Cannot open this folder</string>
+    <string name="browser_retry">Retry</string>
+    <string name="browser_no_results">No matching files</string>
+    <string name="browser_empty">This folder is empty</string>
+    <string name="browser_root">Root</string>
+    <string name="browser_open_menu">Open navigation</string>
+    <string name="browser_search">Search</string>
+    <string name="browser_view_grid">Show as grid</string>
+    <string name="browser_view_list">Show as list</string>
+    <string name="browser_sort">Sort</string>
+    <string name="browser_folders_first">Folders first</string>
+    <string name="browser_more">More options</string>
+    <string name="browser_show_hidden">Show hidden files</string>
+    <string name="browser_add_bookmark">Add bookmark</string>
+    <string name="browser_remove_bookmark">Remove bookmark</string>
+    <string name="browser_new_tab">New tab</string>
+    <string name="browser_forward">Forward</string>
+    <string name="browser_select_all">Select all</string>
+    <string name="browser_invert_selection">Invert selection</string>
+    <string name="browser_folder_properties">Folder properties</string>
+    <string name="browser_sort_name">Name</string>
+    <string name="browser_sort_size">Size</string>
+    <string name="browser_sort_modified">Date modified</string>
+    <string name="browser_sort_type">Type</string>
+    <string name="browser_clear_selection">Clear selection</string>
+    <string name="browser_copy">Copy</string>
+    <string name="browser_cut">Cut</string>
+    <string name="browser_delete">Delete</string>
+    <string name="browser_delete_forever">Delete permanently</string>
+    <string name="browser_delete_forever_ellipsis">Delete permanently…</string>
+    <string name="browser_share">Share</string>
+    <string name="browser_rename">Rename</string>
+    <string name="browser_batch_rename">Rename all</string>
+    <string name="browser_properties">Properties</string>
+    <string name="browser_close_search">Close search</string>
+    <string name="browser_search_hint">Search in %1$s</string>
+    <string name="browser_search_here">This folder</string>
+    <string name="browser_search_subfolders">Including subfolders</string>
+    <string name="browser_close_tab">Close tab</string>
+    <string name="browser_clear_clipboard">Clear clipboard</string>
+    <string name="browser_new_file">New file</string>
+    <string name="browser_new_folder">New folder</string>
+    <string name="browser_create">Create</string>
+    <string name="browser_selected_state">selected</string>
+    <string name="browser_select">Select</string>
+    <string name="browser_actions_for">Actions for %1$s</string>
+    <string name="browser_cancelled">Cancelled</string>
+    <string name="browser_cannot_share">This file cannot be shared from here.</string>
+    <string name="browser_cannot_share_folders">Folders cannot be shared. Select files instead.</string>
+    <string name="browser_trash_fallback_title">Can’t move to trash</string>
+    <string name="browser_keep">Keep</string>
+    <string name="browser_name_invalid">Names cannot contain “/” and cannot be “.” or “..”.</string>
+    <string name="browser_name_exists">An item with this name already exists.</string>
+    <string name="browser_name">Name</string>
+    <string name="browser_ok">OK</string>
+    <string name="browser_cancel">Cancel</string>
+    <string name="browser_delete_forever_title">Delete permanently?</string>
+    <string name="browser_calculating">calculating…</string>
+    <string name="browser_batch_pattern">Pattern</string>
+    <string name="browser_batch_replace">Find &amp; replace</string>
+    <string name="browser_batch_pattern_help">{name} = old name, {n} = number, {ext} = extension</string>
+    <string name="browser_batch_find">Find</string>
+    <string name="browser_batch_replace_with">Replace with</string>
+    <string name="browser_batch_invalid">Some new names are invalid or identical.</string>
+    <string name="browser_open_with">Open with…</string>
+    <string name="browser_add_to_home">Add to home screen</string>
+    <string name="browser_conflict_title">File already exists</string>
+    <string name="browser_conflict_message">“%1$s” already exists in the destination.</string>
+    <string name="browser_conflict_existing">Existing: %1$s</string>
+    <string name="browser_conflict_new">New: %1$s</string>
+    <string name="browser_conflict_apply_all">Apply to all</string>
+    <string name="browser_conflict_skip">Skip</string>
+    <string name="browser_conflict_keep_both">Keep both</string>
+    <string name="browser_conflict_replace">Replace</string>
+    <plurals name="browser_copied">
+        <item quantity="one">Copied %d item</item>
+        <item quantity="other">Copied %d items</item>
+    </plurals>
+    <plurals name="browser_moved">
+        <item quantity="one">Moved %d item</item>
+        <item quantity="other">Moved %d items</item>
+    </plurals>
+    <plurals name="browser_deleted">
+        <item quantity="one">Permanently deleted %d item</item>
+        <item quantity="other">Permanently deleted %d items</item>
+    </plurals>
+    <plurals name="browser_copied_to_clipboard">
+        <item quantity="one">%d item ready to paste</item>
+        <item quantity="other">%d items ready to paste</item>
+    </plurals>
+    <plurals name="browser_cut_to_clipboard">
+        <item quantity="one">%d item ready to move</item>
+        <item quantity="other">%d items ready to move</item>
+    </plurals>
+    <plurals name="browser_moved_to_trash">
+        <item quantity="one">%d item moved to trash</item>
+        <item quantity="other">%d items moved to trash</item>
+    </plurals>
+    <plurals name="browser_restored">
+        <item quantity="one">%d item restored</item>
+        <item quantity="other">%d items restored</item>
+    </plurals>
+    <plurals name="browser_selected">
+        <item quantity="one">%d selected</item>
+        <item quantity="other">%d selected</item>
+    </plurals>
+    <plurals name="browser_move_here">
+        <item quantity="one">Move %d item here</item>
+        <item quantity="other">Move %d items here</item>
+    </plurals>
+    <plurals name="browser_paste_here">
+        <item quantity="one">Paste %d item here</item>
+        <item quantity="other">Paste %d items here</item>
+    </plurals>
+    <plurals name="browser_trash_fallback_message">
+        <item quantity="one">%d file is not indexed by the system and cannot be moved to the trash. Delete it permanently instead?</item>
+        <item quantity="other">%d files are not indexed by the system and cannot be moved to the trash. Delete them permanently instead?</item>
+    </plurals>
+    <plurals name="browser_delete_forever_message">
+        <item quantity="one">%1$d item (%2$s) will be deleted permanently. This cannot be undone.</item>
+        <item quantity="other">%1$d items (%2$s) will be deleted permanently. This cannot be undone.</item>
+    </plurals>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="job_channel">Dateivorgänge</string>
+    <string name="job_preparing">Wird vorbereitet…</string>
+    <string name="job_cancel">Abbrechen</string>
+    <string name="job_copying">%1$s wird kopiert</string>
+    <string name="job_moving">%1$s wird verschoben</string>
+    <string name="job_deleting">%1$s wird gelöscht</string>
+    <string name="job_extracting">%1$s wird entpackt</string>
+    <string name="job_compressing">%1$s wird komprimiert</string>
+    <string name="job_working">%1$s wird bearbeitet</string>
+    <string name="job_progress_bytes">%1$s von %2$s</string>
+    <plurals name="job_multiple">
+        <item quantity="one">%d Vorgang läuft</item>
+        <item quantity="other">%d Vorgänge laufen</item>
+    </plurals>
+    <plurals name="items">
+        <item quantity="one">%d Element</item>
+        <item quantity="other">%d Elemente</item>
+    </plurals>
+    <string name="error_not_found">Die Datei oder der Ordner existiert nicht mehr.</string>
+    <string name="error_already_exists">„%1$s“ existiert bereits.</string>
+    <string name="error_access_denied">Keine Berechtigung für diesen Ort.</string>
+    <string name="error_not_a_directory">Das ist kein Ordner.</string>
+    <string name="error_is_a_directory">Das ist ein Ordner, keine Datei.</string>
+    <string name="error_not_empty">Der Ordner ist nicht leer.</string>
+    <string name="error_invalid_name">Dieser Name ist nicht erlaubt. Namen dürfen nicht leer, „.“ oder „..“ sein, kein „/“ enthalten und höchstens 255 Bytes lang sein.</string>
+    <string name="error_unsafe_path">Ein Eintrag, der außerhalb des Zielordners gelandet wäre, wurde blockiert.</string>
+    <string name="error_no_space">Nicht genug Speicherplatz.</string>
+    <string name="error_read_only">Dieser Ort ist schreibgeschützt.</string>
+    <string name="error_unsupported">Diese Aktion ist hier nicht möglich.</string>
+    <string name="error_auth_failed">Anmeldung fehlgeschlagen. Benutzername und Passwort bzw. Schlüssel prüfen.</string>
+    <string name="error_host_unreachable">%1$s ist nicht erreichbar. Adresse und Netzwerk prüfen.</string>
+    <string name="error_timeout">Der Server hat nicht rechtzeitig geantwortet.</string>
+    <string name="error_connection_lost">Die Verbindung wurde unterbrochen.</string>
+    <string name="error_host_key_unknown">Die Identität des Servers wurde noch nicht bestätigt.</string>
+    <string name="error_host_key_changed">Die Identität des Servers hat sich geändert. Das könnte ein Angriff sein.</string>
+    <string name="error_certificate">Dem Zertifikat des Servers wird nicht vertraut.</string>
+    <string name="error_password_required">Dieses Archiv ist passwortgeschützt.</string>
+    <string name="error_wrong_password">Falsches Passwort.</string>
+    <string name="error_archive_bomb">Dieses Archiv würde ungewöhnlich groß entpackt werden und wurde nicht entpackt.</string>
+    <string name="error_corrupt">Die Datei ist beschädigt oder hat ein nicht unterstütztes Format.</string>
+    <string name="error_generic">Etwas ist schiefgelaufen: %1$s</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A file manager shares arbitrary files the user picked, so the whole file system is exposed
+     through the FileProvider. Access still requires an explicit per-URI grant to another app. -->
+<paths>
+    <root-path name="root" path="." />
+</paths>

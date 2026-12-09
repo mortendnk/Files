@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="job_channel">File operations</string>
+    <string name="job_preparing">Preparing…</string>
+    <string name="job_cancel">Cancel</string>
+    <string name="job_copying">Copying %1$s</string>
+    <string name="job_moving">Moving %1$s</string>
+    <string name="job_deleting">Deleting %1$s</string>
+    <string name="job_extracting">Extracting %1$s</string>
+    <string name="job_compressing">Compressing %1$s</string>
+    <string name="job_working">Working on %1$s</string>
+    <string name="job_progress_bytes">%1$s of %2$s</string>
+    <plurals name="job_multiple">
+        <item quantity="one">%d operation running</item>
+        <item quantity="other">%d operations running</item>
+    </plurals>
+    <plurals name="items">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+    <string name="error_not_found">The file or folder no longer exists.</string>
+    <string name="error_already_exists">“%1$s” already exists.</string>
+    <string name="error_access_denied">No permission to access this location.</string>
+    <string name="error_not_a_directory">This is not a folder.</string>
+    <string name="error_is_a_directory">This is a folder, not a file.</string>
+    <string name="error_not_empty">The folder is not empty.</string>
+    <string name="error_invalid_name">This name is not allowed. Names cannot be empty, “.” or “..”, contain “/” or be longer than 255 bytes.</string>
+    <string name="error_unsafe_path">Blocked an entry that would have been written outside the target folder.</string>
+    <string name="error_no_space">Not enough storage space.</string>
+    <string name="error_read_only">This location is read-only.</string>
+    <string name="error_unsupported">This action is not supported here.</string>
+    <string name="error_auth_failed">Sign-in failed. Check user name and password or key.</string>
+    <string name="error_host_unreachable">Cannot reach %1$s. Check the address and your network.</string>
+    <string name="error_timeout">The server did not respond in time.</string>
+    <string name="error_connection_lost">The connection was lost.</string>
+    <string name="error_host_key_unknown">The server’s identity has not been confirmed yet.</string>
+    <string name="error_host_key_changed">The server’s identity has changed. This could be an attack.</string>
+    <string name="error_certificate">The server’s certificate is not trusted.</string>
+    <string name="error_password_required">This archive is password protected.</string>
+    <string name="error_wrong_password">Wrong password.</string>
+    <string name="error_archive_bomb">This archive would expand to an unusually large size and was not extracted.</string>
+    <string name="error_corrupt">The file is damaged or in an unsupported format.</string>
+    <string name="error_generic">Something went wrong: %1$s</string>
+</resources>

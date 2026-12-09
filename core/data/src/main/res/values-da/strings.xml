@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="job_channel">Filhandlinger</string>
+    <string name="job_preparing">Forbereder…</string>
+    <string name="job_cancel">Annuller</string>
+    <string name="job_copying">Kopierer %1$s</string>
+    <string name="job_moving">Flytter %1$s</string>
+    <string name="job_deleting">Sletter %1$s</string>
+    <string name="job_extracting">Udpakker %1$s</string>
+    <string name="job_compressing">Komprimerer %1$s</string>
+    <string name="job_working">Arbejder på %1$s</string>
+    <string name="job_progress_bytes">%1$s af %2$s</string>
+    <plurals name="job_multiple">
+        <item quantity="one">%d handling kører</item>
+        <item quantity="other">%d handlinger kører</item>
+    </plurals>
+    <plurals name="items">
+        <item quantity="one">%d element</item>
+        <item quantity="other">%d elementer</item>
+    </plurals>
+    <string name="error_not_found">Filen eller mappen findes ikke længere.</string>
+    <string name="error_already_exists">“%1$s” findes allerede.</string>
+    <string name="error_access_denied">Ingen tilladelse til denne placering.</string>
+    <string name="error_not_a_directory">Dette er ikke en mappe.</string>
+    <string name="error_is_a_directory">Dette er en mappe, ikke en fil.</string>
+    <string name="error_not_empty">Mappen er ikke tom.</string>
+    <string name="error_invalid_name">Dette navn er ikke tilladt. Navne må ikke være tomme, “.” eller “..”, indeholde “/” eller være længere end 255 bytes.</string>
+    <string name="error_unsafe_path">Et element, der ville være havnet uden for målmappen, blev blokeret.</string>
+    <string name="error_no_space">Ikke nok lagerplads.</string>
+    <string name="error_read_only">Denne placering er skrivebeskyttet.</string>
+    <string name="error_unsupported">Denne handling er ikke mulig her.</string>
+    <string name="error_auth_failed">Login mislykkedes. Kontrollér brugernavn og adgangskode eller nøgle.</string>
+    <string name="error_host_unreachable">Kan ikke nå %1$s. Kontrollér adressen og dit netværk.</string>
+    <string name="error_timeout">Serveren svarede ikke i tide.</string>
+    <string name="error_connection_lost">Forbindelsen blev afbrudt.</string>
+    <string name="error_host_key_unknown">Serverens identitet er endnu ikke bekræftet.</string>
+    <string name="error_host_key_changed">Serverens identitet har ændret sig. Det kan være et angreb.</string>
+    <string name="error_certificate">Serverens certifikat er ikke betroet.</string>
+    <string name="error_password_required">Dette arkiv er beskyttet med adgangskode.</string>
+    <string name="error_wrong_password">Forkert adgangskode.</string>
+    <string name="error_archive_bomb">Dette arkiv ville blive usædvanligt stort ved udpakning og blev ikke udpakket.</string>
+    <string name="error_corrupt">Filen er beskadiget eller i et format, der ikke understøttes.</string>
+    <string name="error_generic">Noget gik galt: %1$s</string>
+</resources>
