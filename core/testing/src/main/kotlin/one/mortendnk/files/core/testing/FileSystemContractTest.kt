@@ -53,6 +53,9 @@ abstract class FileSystemContractTest {
     /** Whether names that differ only in Unicode normalization are distinct (false on SMB/macOS). */
     protected open val distinguishesUnicodeNormalization: Boolean = true
 
+    /** False when the server stores files on a file system that forbids `"<>:|?*` (Windows/SMB). */
+    protected open val allowsWindowsReservedCharacters: Boolean = true
+
     protected lateinit var fs: FileSystem
     protected lateinit var dir: FsPath
     protected lateinit var ops: FileOperations
@@ -307,10 +310,17 @@ abstract class FileSystemContractTest {
             }
             while (copied.get() < 2 * 1024 * 1024 && job.isActive) Thread.sleep(5)
             job.cancel()
-            runCatching { job.await() }.exceptionOrNull()?.let { assertThat(it).isInstanceOf(CancellationException::class.java) }
+            val failure = runCatching { job.await() }.exceptionOrNull()
+            failure?.let { assertThat(it).isInstanceOf(CancellationException::class.java) }
+            // Either the copy finished before the cancel arrived (possible with server side copy) or
+            // nothing of it is left: never a truncated target.
+            val names = fs.list(dir.child("dst").path).map { it.name }
+            if (failure == null) {
+                assertThat(fs.stat(dir.child("dst").child("big.bin").path).size).isEqualTo(64L * 1024 * 1024)
+            } else {
+                assertThat(names).doesNotContain("big.bin")
+            }
         }
-        val names = fs.list(dir.child("dst").path).map { it.name }
-        assertThat(names).doesNotContain("big.bin")
         assertNoPartialFiles(dir.child("dst"))
     }
 
@@ -321,7 +331,7 @@ abstract class FileSystemContractTest {
         val names = listOf(
             "with space.txt", "umlaut-äöüß.txt", "emoji-😀.txt", "quote'and\"double.txt",
             "percent%20and#hash?.txt", "cjk-日本語.txt", "ÆØÅ æøå.txt",
-        )
+        ).filter { allowsWindowsReservedCharacters || it.none { c -> c in "<>:\"|?*" } }
         for (n in names) write(dir.child(n), n.toByteArray())
         val listed = fs.list(dir.path).map { java.text.Normalizer.normalize(it.name, java.text.Normalizer.Form.NFC) }
         assertThat(listed).containsExactlyElementsIn(names)
