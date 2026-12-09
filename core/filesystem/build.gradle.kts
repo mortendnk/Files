@@ -35,11 +35,14 @@ dependencies {
         exclude(group = "org.bouncycastle")
     }
     implementation(libs.guava.android)
+    // smbj-rpc asks for commons-lang3 3.4 (2015, CVE-2025-48924); require a current release.
+    implementation(libs.commons.lang3)
     implementation(libs.bouncycastle.prov)
     implementation(libs.bouncycastle.pkix)
     implementation(libs.commons.net)
     implementation(libs.okhttp)
     implementation(libs.libsu.core)
+    implementation(libs.libsu.nio)
     implementation(libs.libarchive)
 
     testImplementation(project(":core:testing"))

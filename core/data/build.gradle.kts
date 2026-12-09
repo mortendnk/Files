@@ -23,6 +23,9 @@ dependencies {
     implementation(libs.coil.video)
     implementation(libs.androidx.exifinterface)
     implementation(libs.hilt.android)
+    implementation(libs.libsu.core)
+    implementation(libs.libsu.service)
+    implementation(libs.libsu.nio)
     ksp(libs.hilt.compiler)
 
     testImplementation(project(":core:testing"))

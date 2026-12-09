@@ -255,7 +255,7 @@ class WebDavFileSystem(
         val response = execute(builder.build())
         if (response.code == 416) {
             response.close()
-            return InputStream.nullInputStream()
+            return java.io.ByteArrayInputStream(ByteArray(0))
         }
         if (!response.isSuccessful) {
             response.close()

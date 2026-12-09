@@ -220,9 +220,15 @@ val checkDependencyLicenses by tasks.registering(LicenseReportTask::class) {
     overrides.set(
         mapOf(
             "com.github.topjohnwu.libsu:core" to "Apache License 2.0",
+            "com.github.topjohnwu.libsu:nio" to "Apache License 2.0",
+            "com.github.topjohnwu.libsu:service" to "Apache License 2.0",
             "com.google.guava:listenablefuture" to "The Apache Software License, Version 2.0",
+            // Declared in the guava-parent POM, which the check does not follow.
+            "com.google.guava:guava" to "Apache License, Version 2.0",
+            "com.google.guava:failureaccess" to "Apache License, Version 2.0",
             "commons-io:commons-io" to "Apache License, Version 2.0",
             "commons-net:commons-net" to "Apache License, Version 2.0",
+            "org.apache.commons:commons-lang3" to "Apache License, Version 2.0",
             "org.slf4j:slf4j-api" to "MIT License",
         ),
     )

@@ -85,4 +85,18 @@ Newest first within each section. Each entry: decision — reason — consequenc
 Removed compared to Material Files: Firebase Analytics/Crashlytics (`NONFREE`), `ftpserver-core` and
 `mina-core` (FTP server feature dropped), `retrofile` (minSdk 26), PhotoView, subsampling-scale-image-view,
 advrecyclerview, speed-dial, preferencex, LicensesDialog, insetter and other View-system libraries (UI is
-Compose now), Guava (not needed by the new code).
+Compose now). Guava is back only as a transitive dependency of smbj-rpc (Android flavour).
+
+Additions during provider work:
+
+| Dependency / decision | Why |
+|---|---|
+| smbj-rpc 0.12.13 + guava-android | Listing SMB shares needs SRVSVC over DCE/RPC; only maintained Java implementation |
+| commons-lang3 3.22.0 (forced) | smbj-rpc asks for 3.4 from 2015 (CVE-2025-48924) |
+| libsu `nio` + `service` | Root file access as java.io over Binder from a RootService: no shell commands built from paths |
+| No dav4jvm | Upstream used an unreleased commit; the WebDAV subset (PROPFIND/GET/PUT/MKCOL/DELETE/MOVE/COPY) is small, implemented on OkHttp with XXE-safe parsing and fully contract-tested |
+| `kotlin.jvm` plugin removed from root build | Unused; CodeQL could not resolve the version alongside AGP's built-in Kotlin |
+| Shizuku: not in 1.0 | Needs a separate app and per-boot ADB pairing, small gain on Android 14+; `RootBackend` allows adding it later (see `docs/audit/root.md`) |
+| Archive passwords only in memory | Never persisted; asked again after process death |
+| SAF: refuse provider auto-renames | `createDocument` may pick "name (1)"; we verify and undo instead of writing elsewhere |
+| Own DocumentsProvider exposes only saved connections | Local/root are never served to other apps through it; document ids validated as normalized `FsPath` |
