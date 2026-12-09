@@ -22,6 +22,8 @@ profileinstaller = "1.4.1"
 desugar = "2.1.5"
 # Network / filesystem
 smbj = "0.15.0"
+smbj-rpc = "0.12.13"
+guava = "33.7.1-android"
 sshj = "0.50.0"
 commons-net = "3.13.0"
 bouncycastle = "1.87"
@@ -91,6 +93,8 @@ coil-video = { module = "io.coil-kt.coil3:coil-video", version.ref = "coil" }
 desugar-jdk-libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar" }
 
 smbj = { module = "com.hierynomus:smbj", version.ref = "smbj" }
+smbj-rpc = { module = "com.rapid7.client:dcerpc", version.ref = "smbj-rpc" }
+guava-android = { module = "com.google.guava:guava", version.ref = "guava" }
 sshj = { module = "com.hierynomus:sshj", version.ref = "sshj" }
 commons-net = { module = "commons-net:commons-net", version.ref = "commons-net" }
 bouncycastle-prov = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
@@ -122,7 +126,6 @@ ksp-gradle-plugin = { module = "com.google.devtools.ksp:com.google.devtools.ksp.
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" }

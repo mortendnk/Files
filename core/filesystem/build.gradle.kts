@@ -27,6 +27,14 @@ dependencies {
     implementation(libs.sshj) {
         exclude(group = "org.bouncycastle")
     }
+    // Share enumeration (SRVSVC NetShareEnum), as in Material Files. Its JRE Guava is swapped for the
+    // Android flavour and it must not pull a different smbj or BouncyCastle.
+    implementation(libs.smbj.rpc) {
+        exclude(group = "com.google.guava", module = "guava")
+        exclude(group = "com.hierynomus", module = "smbj")
+        exclude(group = "org.bouncycastle")
+    }
+    implementation(libs.guava.android)
     implementation(libs.bouncycastle.prov)
     implementation(libs.bouncycastle.pkix)
     implementation(libs.commons.net)

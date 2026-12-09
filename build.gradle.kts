@@ -8,7 +8,6 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinJvmCompilerOptions
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.android.library) apply false
-    alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.kotlin.compose) apply false
     alias(libs.plugins.kotlin.serialization) apply false
     alias(libs.plugins.kotlin.parcelize) apply false
@@ -28,6 +27,11 @@ object Sdk {
 }
 
 subprojects {
+    val sharedResourceExcludes = setOf(
+        "/DebugProbesKt.bin", "/META-INF/DEPENDENCIES", "/META-INF/{AL2.0,LGPL2.1}",
+        "/META-INF/versions/9/OSGI-INF/MANIFEST.MF", "/META-INF/LICENSE.md", "/META-INF/LICENSE-notice.md",
+        "/META-INF/NOTICE.md", "/META-INF/INDEX.LIST",
+    )
     pluginManager.withPlugin("com.android.library") {
         extensions.configure<LibraryExtension> {
             compileSdk = Sdk.COMPILE
@@ -46,6 +50,8 @@ subprojects {
                 unitTests.isIncludeAndroidResources = true
                 unitTests.isReturnDefaultValues = true
             }
+            // Instrumented test APKs of libraries pull in the same jars as the app.
+            packaging.resources.excludes += sharedResourceExcludes
             lint {
                 warningsAsErrors = false
                 abortOnError = true
