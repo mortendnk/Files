@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="trash_title">Papierkorb</string>
+    <string name="trash_open_menu">Navigation öffnen</string>
+    <string name="trash_clear_selection">Auswahl aufheben</string>
+    <string name="trash_select_all">Alle auswählen</string>
+    <string name="trash_restore">Wiederherstellen</string>
+    <string name="trash_delete_forever">Endgültig löschen</string>
+    <string name="trash_empty_action">Leeren</string>
+    <string name="trash_unsupported">Der System-Papierkorb benötigt Android 11 oder neuer.</string>
+    <string name="trash_empty_title">Der Papierkorb ist leer</string>
+    <string name="trash_empty_message">Gelöschte Dateien bleiben 30 Tage hier, bevor das System sie entfernt.</string>
+    <string name="trash_summary">%1$d Elemente · %2$s</string>
+    <string name="trash_delete_title">Endgültig löschen?</string>
+    <string name="trash_cancel">Abbrechen</string>
+    <plurals name="trash_restored">
+        <item quantity="one">%d Element wiederhergestellt</item>
+        <item quantity="other">%d Elemente wiederhergestellt</item>
+    </plurals>
+    <plurals name="trash_deleted">
+        <item quantity="one">%d Element endgültig gelöscht</item>
+        <item quantity="other">%d Elemente endgültig gelöscht</item>
+    </plurals>
+    <plurals name="trash_selected">
+        <item quantity="one">%d ausgewählt</item>
+        <item quantity="other">%d ausgewählt</item>
+    </plurals>
+    <plurals name="trash_days_left">
+        <item quantity="one">noch %d Tag</item>
+        <item quantity="other">noch %d Tage</item>
+    </plurals>
+    <plurals name="trash_delete_message">
+        <item quantity="one">%1$d Element (%2$s) wird endgültig gelöscht. Das kann nicht rückgängig gemacht werden.</item>
+        <item quantity="other">%1$d Elemente (%2$s) werden endgültig gelöscht. Das kann nicht rückgängig gemacht werden.</item>
+    </plurals>
+</resources>

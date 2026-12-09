@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="settings_open_menu">Open navigation</string>
+    <string name="settings_back">Back</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme_system">Follow system</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_dynamic_color">Dynamic color</string>
+    <string name="settings_dynamic_color_summary">Use colors from your wallpaper</string>
+    <string name="settings_pure_black">Pure black in dark mode</string>
+    <string name="settings_pure_black_summary">Saves power on OLED screens</string>
+    <string name="settings_files">Files</string>
+    <string name="settings_show_hidden">Show hidden files</string>
+    <string name="settings_use_trash">Use trash</string>
+    <string name="settings_use_trash_summary">“Delete” moves files to the system trash for 30 days. When off, only permanent deletion with confirmation is available.</string>
+    <string name="settings_manage_media">Trash without confirmation</string>
+    <string name="settings_manage_media_summary">Allow “Media management” so the system does not ask each time</string>
+    <string name="settings_manage_media_granted">Allowed</string>
+    <string name="settings_root">Root access</string>
+    <string name="settings_root_summary">Browse system folders with root rights (rooted devices only)</string>
+    <string name="settings_viewer_filters">Offer viewers to other apps</string>
+    <string name="settings_viewer_filters_summary">Show Files in “Open with” of other apps</string>
+    <string name="settings_cleanup">Clean up</string>
+    <string name="settings_large_files">Large files from %1$d MB</string>
+    <string name="settings_duplicate_min">Duplicates from %1$d kB</string>
+    <string name="settings_similar_distance">Photo similarity tolerance: %1$d</string>
+    <string name="settings_unused_days">Apps unused for %1$d days</string>
+    <string name="settings_about">About</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_based_on">Based on Material Files</string>
+    <string name="settings_based_on_summary">by Hai Zhang (GPL-3.0)</string>
+    <string name="settings_source">Source code</string>
+    <string name="settings_license">License</string>
+    <string name="settings_license_summary">GNU General Public License v3.0 or later</string>
+    <string name="settings_licenses">Open source licenses</string>
+    <string name="settings_licenses_intro">Files uses these libraries. Tap one to read its license.</string>
+</resources>

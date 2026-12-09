@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Indstillinger</string>
+    <string name="settings_open_menu">Åbn navigation</string>
+    <string name="settings_back">Tilbage</string>
+    <string name="settings_appearance">Udseende</string>
+    <string name="settings_theme_system">Følg systemet</string>
+    <string name="settings_theme_light">Lyst</string>
+    <string name="settings_theme_dark">Mørkt</string>
+    <string name="settings_dynamic_color">Dynamiske farver</string>
+    <string name="settings_dynamic_color_summary">Brug farver fra din baggrund</string>
+    <string name="settings_pure_black">Rent sort i mørk tilstand</string>
+    <string name="settings_pure_black_summary">Sparer strøm på OLED-skærme</string>
+    <string name="settings_files">Filer</string>
+    <string name="settings_show_hidden">Vis skjulte filer</string>
+    <string name="settings_use_trash">Brug papirkurv</string>
+    <string name="settings_use_trash_summary">“Slet” flytter filer til systemets papirkurv i 30 dage. Når slået fra, findes kun permanent sletning med bekræftelse.</string>
+    <string name="settings_manage_media">Papirkurv uden bekræftelse</string>
+    <string name="settings_manage_media_summary">Tillad “Medieadministration”, så systemet ikke spørger hver gang</string>
+    <string name="settings_manage_media_granted">Tilladt</string>
+    <string name="settings_root">Root-adgang</string>
+    <string name="settings_root_summary">Gennemse systemmapper med root-rettigheder (kun rootede enheder)</string>
+    <string name="settings_viewer_filters">Tilbyd visere til andre apps</string>
+    <string name="settings_viewer_filters_summary">Vis Filer under “Åbn med” i andre apps</string>
+    <string name="settings_cleanup">Ryd op</string>
+    <string name="settings_large_files">Store filer fra %1$d MB</string>
+    <string name="settings_duplicate_min">Dubletter fra %1$d kB</string>
+    <string name="settings_similar_distance">Tolerance for lignende fotos: %1$d</string>
+    <string name="settings_unused_days">Apps ubrugt i %1$d dage</string>
+    <string name="settings_about">Om</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_based_on">Baseret på Material Files</string>
+    <string name="settings_based_on_summary">af Hai Zhang (GPL-3.0)</string>
+    <string name="settings_source">Kildekode</string>
+    <string name="settings_license">Licens</string>
+    <string name="settings_license_summary">GNU General Public License v3.0 eller nyere</string>
+    <string name="settings_licenses">Open source-licenser</string>
+    <string name="settings_licenses_intro">Filer bruger disse biblioteker. Tryk for at læse licensen.</string>
+</resources>

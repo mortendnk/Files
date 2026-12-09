@@ -192,7 +192,7 @@ fun BrowserScreen(
                     else -> BrowserTopBar(state, viewModel, onOpenDrawer, showDrawerButton, scrollBehavior)
                 }
                 if (state.tabs.size > 1) TabsRow(state, viewModel)
-                Breadcrumbs(state.path, onNavigate = viewModel::navigate)
+                Breadcrumbs(state.path, state.volumeRoot, state.volumeLabel, onNavigate = viewModel::navigate)
                 if (state.listing is ListingState.Loading || state.search?.running == true) {
                     LinearProgressIndicator(Modifier.fillMaxWidth())
                 } else {
@@ -289,7 +289,8 @@ private fun BrowserTopBar(
         scrollBehavior = scrollBehavior,
         title = {
             Text(
-                state.path.name.ifEmpty { stringResource(R.string.browser_root) },
+                if (state.path == state.volumeRoot && state.volumeLabel != null) state.volumeLabel
+                else state.path.name.ifEmpty { stringResource(R.string.browser_root) },
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -491,9 +492,11 @@ private fun TabsRow(state: BrowserUiState, vm: BrowserViewModel) {
 }
 
 @Composable
-private fun Breadcrumbs(path: FsPath, onNavigate: (FsPath) -> Unit) {
-    val crumbs = remember(path) {
-        generateSequence(path) { it.parent }.toList().reversed()
+private fun Breadcrumbs(path: FsPath, volumeRoot: FsPath?, volumeLabel: String?, onNavigate: (FsPath) -> Unit) {
+    // Inside a storage volume the crumbs start at the volume ("Internal storage > Download"),
+    // elsewhere at the file system root.
+    val crumbs = remember(path, volumeRoot) {
+        generateSequence(path) { p -> if (p == volumeRoot) null else p.parent }.toList().reversed()
     }
     val listState = rememberLazyListState()
     LaunchedEffect(crumbs.size) { listState.scrollToItem(maxOf(0, crumbs.size - 1)) }
@@ -509,7 +512,7 @@ private fun Breadcrumbs(path: FsPath, onNavigate: (FsPath) -> Unit) {
             }
             TextButton(onClick = { onNavigate(crumb) }, contentPadding = PaddingValues(horizontal = Spacing.s)) {
                 Text(
-                    crumb.name.ifEmpty { "/" },
+                    if (crumb == volumeRoot && volumeLabel != null) volumeLabel else crumb.name.ifEmpty { "/" },
                     style = MaterialTheme.typography.labelLarge,
                     color = if (index == crumbs.lastIndex) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                 )

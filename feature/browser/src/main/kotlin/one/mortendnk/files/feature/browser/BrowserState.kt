@@ -57,6 +57,9 @@ data class BrowserUiState(
     val trashAvailable: Boolean = false,
     val canGoBack: Boolean = false,
     val canGoForward: Boolean = false,
+    /** Storage volume containing the current path, shown as the first breadcrumb. */
+    val volumeRoot: FsPath? = null,
+    val volumeLabel: String? = null,
 ) {
     val tab: Tab get() = tabs[activeTab]
     val path: FsPath get() = tab.path

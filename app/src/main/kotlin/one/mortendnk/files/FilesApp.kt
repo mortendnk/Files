@@ -87,6 +87,11 @@ import one.mortendnk.files.core.designsystem.Spacing
 import one.mortendnk.files.core.filesystem.FsPath
 import one.mortendnk.files.feature.browser.BrowserRoute
 import one.mortendnk.files.feature.browser.browserScreen
+import one.mortendnk.files.feature.settings.LicensesRoute
+import one.mortendnk.files.feature.settings.SettingsRoute
+import one.mortendnk.files.feature.settings.settingsScreens
+import one.mortendnk.files.feature.trash.TrashRoute
+import one.mortendnk.files.feature.trash.trashScreen
 
 @Composable
 fun FilesApp(viewModel: MainViewModel, requestedPath: MutableState<FsPath?>) {
@@ -179,6 +184,9 @@ private fun AppShell(viewModel: MainViewModel, requestedPath: MutableState<FsPat
         scope.launch { drawerState.close() }
         when (dest) {
             is AppDestination.Folder -> navController.openFolder(dest.path)
+            AppDestination.Trash -> navController.openTopLevel(TrashRoute)
+            AppDestination.Settings -> navController.openTopLevel(SettingsRoute)
+            AppDestination.Cleanup, AppDestination.Connections -> navController.openTopLevel(dest.route())
         }
     }
     val drawer: @Composable () -> Unit = { DrawerContent(viewModel, navigate) }
@@ -189,6 +197,13 @@ private fun AppShell(viewModel: MainViewModel, requestedPath: MutableState<FsPat
                 onOpenFile = { path -> openExternally(navController, path) },
                 onOpenProperties = { },
                 showDrawerButton = { !expanded },
+            )
+            trashScreen(onOpenDrawer = { scope.launch { drawerState.open() } }, showDrawerButton = { !expanded })
+            settingsScreens(
+                onOpenDrawer = { scope.launch { drawerState.open() } },
+                showDrawerButton = { !expanded },
+                onOpenLicenses = { navController.navigate(LicensesRoute) },
+                onBack = { navController.popBackStack() },
             )
         }
     }
@@ -209,6 +224,21 @@ private fun openExternally(navController: NavHostController, path: FsPath) {
 
 sealed interface AppDestination {
     data class Folder(val path: FsPath) : AppDestination
+    data object Trash : AppDestination
+    data object Cleanup : AppDestination
+    data object Connections : AppDestination
+    data object Settings : AppDestination
+}
+
+/** Destinations whose screens are not wired yet fall back to the browser. */
+private fun AppDestination.route(): Any = BrowserRoute()
+
+/** Top-level screens sit directly above the browser so Back returns to the files. */
+private fun NavHostController.openTopLevel(route: Any) {
+    navigate(route) {
+        popUpTo<BrowserRoute> { saveState = false }
+        launchSingleTop = true
+    }
 }
 
 private fun NavHostController.openFolder(path: FsPath) {
@@ -273,10 +303,10 @@ private fun DrawerContent(viewModel: MainViewModel, navigate: (AppDestination) -
             }
         }
         HorizontalDivider(Modifier.padding(vertical = Spacing.s, horizontal = 28.dp))
-        DrawerLink(Icons.Outlined.Delete, stringResource(R.string.drawer_trash)) { }
-        DrawerLink(Icons.Outlined.CleaningServices, stringResource(R.string.drawer_cleanup)) { }
-        DrawerLink(Icons.Outlined.Cloud, stringResource(R.string.drawer_connections)) { }
-        DrawerLink(Icons.Outlined.Settings, stringResource(R.string.drawer_settings)) { }
+        DrawerLink(Icons.Outlined.Delete, stringResource(R.string.drawer_trash)) { navigate(AppDestination.Trash) }
+        DrawerLink(Icons.Outlined.CleaningServices, stringResource(R.string.drawer_cleanup)) { navigate(AppDestination.Cleanup) }
+        DrawerLink(Icons.Outlined.Cloud, stringResource(R.string.drawer_connections)) { navigate(AppDestination.Connections) }
+        DrawerLink(Icons.Outlined.Settings, stringResource(R.string.drawer_settings)) { navigate(AppDestination.Settings) }
     }
 }
 

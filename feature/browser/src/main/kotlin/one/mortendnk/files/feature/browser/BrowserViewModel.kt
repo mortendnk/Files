@@ -247,6 +247,8 @@ class BrowserViewModel @Inject constructor(
             )
         }
         loadJob = viewModelScope.launch {
+            val volume = if (path.fs == FileSystemId.Local) storage.volumeOf(path) else null
+            _state.update { it.copy(volumeRoot = volume?.root, volumeLabel = volume?.description) }
             try {
                 val fs = registry.get(path.fs)
                 rawEntries = fs.list(path.path)

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="trash_title">Papirkurv</string>
+    <string name="trash_open_menu">Åbn navigation</string>
+    <string name="trash_clear_selection">Ryd markering</string>
+    <string name="trash_select_all">Vælg alle</string>
+    <string name="trash_restore">Gendan</string>
+    <string name="trash_delete_forever">Slet permanent</string>
+    <string name="trash_empty_action">Tøm</string>
+    <string name="trash_unsupported">Systemets papirkurv kræver Android 11 eller nyere.</string>
+    <string name="trash_empty_title">Papirkurven er tom</string>
+    <string name="trash_empty_message">Slettede filer bliver her i 30 dage, før systemet fjerner dem.</string>
+    <string name="trash_summary">%1$d elementer · %2$s</string>
+    <string name="trash_delete_title">Slet permanent?</string>
+    <string name="trash_cancel">Annuller</string>
+    <plurals name="trash_restored">
+        <item quantity="one">%d element gendannet</item>
+        <item quantity="other">%d elementer gendannet</item>
+    </plurals>
+    <plurals name="trash_deleted">
+        <item quantity="one">%d element slettet permanent</item>
+        <item quantity="other">%d elementer slettet permanent</item>
+    </plurals>
+    <plurals name="trash_selected">
+        <item quantity="one">%d valgt</item>
+        <item quantity="other">%d valgt</item>
+    </plurals>
+    <plurals name="trash_days_left">
+        <item quantity="one">%d dag tilbage</item>
+        <item quantity="other">%d dage tilbage</item>
+    </plurals>
+    <plurals name="trash_delete_message">
+        <item quantity="one">%1$d element (%2$s) slettes permanent. Det kan ikke fortrydes.</item>
+        <item quantity="other">%1$d elementer (%2$s) slettes permanent. Det kan ikke fortrydes.</item>
+    </plurals>
+</resources>

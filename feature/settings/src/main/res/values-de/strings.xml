@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_open_menu">Navigation öffnen</string>
+    <string name="settings_back">Zurück</string>
+    <string name="settings_appearance">Darstellung</string>
+    <string name="settings_theme_system">Wie System</string>
+    <string name="settings_theme_light">Hell</string>
+    <string name="settings_theme_dark">Dunkel</string>
+    <string name="settings_dynamic_color">Dynamische Farben</string>
+    <string name="settings_dynamic_color_summary">Farben aus dem Hintergrundbild verwenden</string>
+    <string name="settings_pure_black">Reines Schwarz im Dunkelmodus</string>
+    <string name="settings_pure_black_summary">Spart Strom bei OLED-Displays</string>
+    <string name="settings_files">Dateien</string>
+    <string name="settings_show_hidden">Versteckte Dateien anzeigen</string>
+    <string name="settings_use_trash">Papierkorb verwenden</string>
+    <string name="settings_use_trash_summary">„Löschen“ verschiebt Dateien für 30 Tage in den System-Papierkorb. Wenn aus, gibt es nur endgültiges Löschen mit Bestätigung.</string>
+    <string name="settings_manage_media">Papierkorb ohne Rückfrage</string>
+    <string name="settings_manage_media_summary">„Medienverwaltung“ erlauben, damit das System nicht jedes Mal nachfragt</string>
+    <string name="settings_manage_media_granted">Erlaubt</string>
+    <string name="settings_root">Root-Zugriff</string>
+    <string name="settings_root_summary">Systemordner mit Root-Rechten durchsuchen (nur gerootete Geräte)</string>
+    <string name="settings_viewer_filters">Viewer für andere Apps anbieten</string>
+    <string name="settings_viewer_filters_summary">Dateien bei „Öffnen mit“ anderer Apps anzeigen</string>
+    <string name="settings_cleanup">Aufräumen</string>
+    <string name="settings_large_files">Große Dateien ab %1$d MB</string>
+    <string name="settings_duplicate_min">Duplikate ab %1$d kB</string>
+    <string name="settings_similar_distance">Toleranz für ähnliche Fotos: %1$d</string>
+    <string name="settings_unused_days">Apps seit %1$d Tagen ungenutzt</string>
+    <string name="settings_about">Über</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_based_on">Basiert auf Material Files</string>
+    <string name="settings_based_on_summary">von Hai Zhang (GPL-3.0)</string>
+    <string name="settings_source">Quellcode</string>
+    <string name="settings_license">Lizenz</string>
+    <string name="settings_license_summary">GNU General Public License v3.0 oder neuer</string>
+    <string name="settings_licenses">Open-Source-Lizenzen</string>
+    <string name="settings_licenses_intro">Dateien verwendet diese Bibliotheken. Antippen zeigt die Lizenz.</string>
+</resources>
