@@ -18,4 +18,5 @@
     <string name="folder_documents">Dokumente</string>
     <string name="folder_music">Musik</string>
     <string name="folder_movies">Filme</string>
+    <string name="viewer_label">Dateien-Betrachter</string>
 </resources>

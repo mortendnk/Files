@@ -296,6 +296,16 @@ abstract class FileSystemContractTest {
     }
 
     @Test
+    fun writeAtomicallyReplacesContentWithoutLeftovers() = test {
+        val f = dir.child("edit.txt")
+        ops.writeAtomically(f, "first".toByteArray())
+        assertThat(String(read(f))).isEqualTo("first")
+        ops.writeAtomically(f, "second, longer".toByteArray())
+        assertThat(String(read(f))).isEqualTo("second, longer")
+        assertThat(fs.list(dir.path).map { it.name }).containsExactly("edit.txt")
+    }
+
+    @Test
     fun cancelledCopyLeavesNoPartialFile() = test {
         val big = dir.child("big.bin")
         fs.openWrite(big.path, WriteMode.CREATE_NEW).use { out ->

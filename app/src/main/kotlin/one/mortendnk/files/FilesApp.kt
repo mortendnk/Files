@@ -90,6 +90,9 @@ import one.mortendnk.files.feature.browser.browserScreen
 import one.mortendnk.files.feature.settings.LicensesRoute
 import one.mortendnk.files.feature.settings.SettingsRoute
 import one.mortendnk.files.feature.settings.settingsScreens
+import one.mortendnk.files.feature.viewer.ViewerRoute
+import one.mortendnk.files.feature.viewer.ViewerSource
+import one.mortendnk.files.feature.viewer.viewerScreen
 import one.mortendnk.files.feature.properties.PropertiesRoute
 import one.mortendnk.files.feature.properties.propertiesScreen
 import one.mortendnk.files.feature.connections.ConnectionEditRoute
@@ -200,7 +203,7 @@ private fun AppShell(viewModel: MainViewModel, requestedPath: MutableState<FsPat
         NavHost(navController, startDestination = BrowserRoute()) {
             browserScreen(
                 onOpenDrawer = { scope.launch { drawerState.open() } },
-                onOpenFile = { path -> openExternally(navController, path) },
+                onOpenFile = { path -> navController.navigate(ViewerRoute(path = path.serialize())) },
                 onOpenProperties = { path -> navController.navigate(PropertiesRoute(path.serialize())) },
                 showDrawerButton = { !expanded },
             )
@@ -210,6 +213,13 @@ private fun AppShell(viewModel: MainViewModel, requestedPath: MutableState<FsPat
                 onEdit = { id -> navController.navigate(ConnectionEditRoute(id)) },
                 onOpen = { path -> navController.openFolder(path) },
                 onBack = { navController.popBackStack() },
+            )
+            viewerScreen(
+                onBack = { navController.popBackStack() },
+                onOpenFolder = { path -> navController.openFolder(path) },
+                onOpenProperties = { path -> navController.navigate(PropertiesRoute(path.serialize())) },
+                openWith = { source -> (source as? ViewerSource.Fs)?.let { sharing(navController).openWithIntent(it.path) } },
+                share = { source -> (source as? ViewerSource.Fs)?.let { sharing(navController).shareIntent(listOf(it.path)) } },
             )
             propertiesScreen(onBack = { navController.popBackStack() })
             trashScreen(onOpenDrawer = { scope.launch { drawerState.open() } }, showDrawerButton = { !expanded })
@@ -228,13 +238,8 @@ private fun AppShell(viewModel: MainViewModel, requestedPath: MutableState<FsPat
     }
 }
 
-private fun openExternally(navController: NavHostController, path: FsPath) {
-    // Replaced by the built-in viewers once :feature:viewer is wired up.
-    navController.context.let { ctx ->
-        val sharing = dagger.hilt.android.EntryPointAccessors.fromApplication(ctx.applicationContext, AppEntryPoint::class.java).sharing()
-        sharing.openWithIntent(path)?.let { runCatching { ctx.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
-    }
-}
+private fun sharing(navController: NavHostController) =
+    dagger.hilt.android.EntryPointAccessors.fromApplication(navController.context.applicationContext, AppEntryPoint::class.java).sharing()
 
 sealed interface AppDestination {
     data class Folder(val path: FsPath) : AppDestination

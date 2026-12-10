@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="viewer_back">Zurück</string>
+    <string name="viewer_save">Speichern</string>
+    <string name="viewer_edit">Bearbeiten</string>
+    <string name="viewer_share">Teilen</string>
+    <string name="viewer_open_with">Öffnen mit</string>
+    <string name="viewer_properties">Eigenschaften</string>
+    <string name="viewer_saved">Gespeichert</string>
+    <string name="viewer_cannot_open">Datei kann nicht geöffnet werden</string>
+    <string name="viewer_cannot_decode">Diese Datei konnte nicht angezeigt werden</string>
+    <string name="viewer_open_archive">Archiv öffnen</string>
+    <string name="viewer_unsaved_title">Änderungen verwerfen?</string>
+    <string name="viewer_unsaved_message">Deine Änderungen wurden nicht gespeichert.</string>
+    <string name="viewer_discard">Verwerfen</string>
+    <string name="viewer_keep_editing">Weiter bearbeiten</string>
+    <string name="viewer_page">Seite %1$d</string>
+    <string name="viewer_truncated">Nur die ersten %1$s werden angezeigt. Große Dateien werden schreibgeschützt geöffnet.</string>
+    <string name="viewer_table_partial">Nur die ersten Zeilen werden angezeigt.</string>
+    <string name="viewer_hex_partial">Die ersten %1$s von %2$s werden angezeigt.</string>
+    <string name="viewer_no_builtin">Für diesen Typ gibt es keinen eingebauten Betrachter.</string>
+</resources>

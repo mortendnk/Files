@@ -18,4 +18,5 @@
     <string name="folder_documents">Dokumenter</string>
     <string name="folder_music">Musik</string>
     <string name="folder_movies">Film</string>
+    <string name="viewer_label">Filer-fremviser</string>
 </resources>

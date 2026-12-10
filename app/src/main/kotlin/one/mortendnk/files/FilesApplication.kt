@@ -33,6 +33,8 @@ class FilesApplication : Application(), SingletonImageLoader.Factory {
         ImageLoader.Builder(context)
             .components {
                 add(ThumbnailKeyer())
+                add(one.mortendnk.files.feature.viewer.ViewerSourceKeyer())
+                add(one.mortendnk.files.feature.viewer.ViewerSourceFetcher.Factory())
                 add(ThumbnailFetcher.Factory(this@FilesApplication, registry))
                 if (android.os.Build.VERSION.SDK_INT >= 28) add(AnimatedImageDecoder.Factory()) else add(GifDecoder.Factory())
                 add(SvgDecoder.Factory())

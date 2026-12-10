@@ -54,7 +54,15 @@ class SettingsViewModel @Inject constructor(
     fun setDuplicateMinSizeKb(kb: Int) = viewModelScope.launch { repository.setDuplicateMinSize(kb * 1_000L) }
     fun setSimilarDistance(v: Int) = viewModelScope.launch { repository.setSimilarPhotoDistance(v) }
     fun setUnusedDays(v: Int) = viewModelScope.launch { repository.setUnusedAppDays(v) }
-    fun setViewerIntentFilters(v: Boolean) = viewModelScope.launch { repository.setViewerIntentFiltersEnabled(v) }
+    fun setViewerIntentFilters(v: Boolean) = viewModelScope.launch {
+        repository.setViewerIntentFiltersEnabled(v)
+        // The alias carries the VIEW intent filters; disabling it hides the viewer from other apps.
+        context.packageManager.setComponentEnabledSetting(
+            android.content.ComponentName(context.packageName, "one.mortendnk.files.ViewerEntry"),
+            if (v) android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DEFAULT else android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+            android.content.pm.PackageManager.DONT_KILL_APP,
+        )
+    }
 
     fun loadLicenses() = viewModelScope.launch {
         if (_licenses.value.isNotEmpty()) return@launch

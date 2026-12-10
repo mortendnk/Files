@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="viewer_back">Tilbage</string>
+    <string name="viewer_save">Gem</string>
+    <string name="viewer_edit">Rediger</string>
+    <string name="viewer_share">Del</string>
+    <string name="viewer_open_with">Åbn med</string>
+    <string name="viewer_properties">Egenskaber</string>
+    <string name="viewer_saved">Gemt</string>
+    <string name="viewer_cannot_open">Filen kan ikke åbnes</string>
+    <string name="viewer_cannot_decode">Filen kunne ikke vises</string>
+    <string name="viewer_open_archive">Åbn arkiv</string>
+    <string name="viewer_unsaved_title">Kassér ændringer?</string>
+    <string name="viewer_unsaved_message">Dine ændringer er ikke gemt.</string>
+    <string name="viewer_discard">Kassér</string>
+    <string name="viewer_keep_editing">Fortsæt redigering</string>
+    <string name="viewer_page">Side %1$d</string>
+    <string name="viewer_truncated">Kun de første %1$s vises. Store filer åbnes skrivebeskyttet.</string>
+    <string name="viewer_table_partial">Kun de første rækker vises.</string>
+    <string name="viewer_hex_partial">Viser de første %1$s af %2$s.</string>
+    <string name="viewer_no_builtin">Der er ingen indbygget fremviser til denne type.</string>
+</resources>

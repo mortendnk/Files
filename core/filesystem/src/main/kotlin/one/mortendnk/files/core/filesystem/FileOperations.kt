@@ -117,6 +117,37 @@ class FileOperations(private val resolver: FileSystemResolver) {
         return target
     }
 
+    /**
+     * Replaces the content of [path] (or creates it) without ever leaving a half-written file:
+     * the data goes to a temporary sibling that is renamed over the target once complete.
+     */
+    suspend fun writeAtomically(path: FsPath, data: ByteArray) {
+        val fs = resolver.get(path.fs)
+        val parent = requireNotNull(path.parent) { "root has no content" }
+        val temp = parent.child(tempName(path.name))
+        var committed = false
+        try {
+            fs.openWrite(temp.path, WriteMode.CREATE_NEW).use { it.write(data) }
+            if (fs.capabilities.atomicReplace || !fs.exists(path.path)) {
+                fs.rename(temp.path, path.path, replace = true)
+            } else {
+                // Keep the old file until the new one is complete, then swap.
+                val backup = parent.child(tempName(path.name))
+                fs.rename(path.path, backup.path, replace = false)
+                try {
+                    fs.rename(temp.path, path.path, replace = false)
+                } catch (e: FsException) {
+                    runCatching { fs.rename(backup.path, path.path, replace = false) }
+                    throw e
+                }
+                runCatching { fs.delete(backup.path) }
+            }
+            committed = true
+        } finally {
+            if (!committed) withContext(NonCancellable) { runCatching { fs.delete(temp.path) } }
+        }
+    }
+
     suspend fun rename(path: FsPath, newName: String): FsPath {
         val parent = path.parent ?: throw FsException.InvalidName(newName)
         val target = parent.child(newName)
