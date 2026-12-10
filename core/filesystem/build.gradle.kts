@@ -53,4 +53,7 @@ dependencies {
     testImplementation(libs.ftpserver.core)
     testImplementation(libs.okhttp.mockwebserver)
     testImplementation(libs.slf4j.nop)
+    androidTestImplementation(project(":core:testing"))
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.runner)
 }

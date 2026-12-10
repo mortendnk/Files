@@ -13,6 +13,7 @@ import android.media.MediaScannerConnection
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Environment
 import android.provider.MediaStore
 import androidx.annotation.RequiresApi
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -70,6 +71,14 @@ class TrashRepository @Inject constructor(
     val canManageMedia: Boolean
         get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && MediaStore.canManageMedia(context)
 
+    /**
+     * With all-files access the app may set IS_TRASHED itself: works for every file type (trash
+     * requests only accept images, video and audio) and needs no system dialog.
+     */
+    @get:androidx.annotation.ChecksSdkIntAtLeast(api = Build.VERSION_CODES.R)
+    val canTrashDirectly: Boolean
+        get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && Environment.isExternalStorageManager()
+
     /** Whether [path] can go to the system trash at all (shared storage, not Android/data|obb). */
     fun canTrash(path: FsPath): Boolean =
         isSupported && path.fs == FileSystemId.Local && path.path.startsWith("/storage/") &&
@@ -95,21 +104,49 @@ class TrashRepository @Inject constructor(
         val uris = ArrayList<Uri>(files.size)
         val unresolved = ArrayList<FsPath>()
         val known = queryUris(files.map { it.first.path })
+        val direct = canTrashDirectly
         for ((path, _) in files) {
-            val uri = known[path.path] ?: scan(path.path)
-            if (uri != null) uris += uri else unresolved += path
+            val uri = known[path.path] ?: scan(path.path)?.let(::mediaUriFor)
+            // Without all-files access only media files can go through a trash request.
+            if (uri != null && (direct || isMediaUri(uri))) uris += uri else unresolved += path
         }
         TrashPreparation(uris, unresolved, folders, files.size, files.sumOf { it.second })
     }
 
+    /**
+     * Moves [uris] into (or, with [trashed] = false, out of) the trash. Done directly when
+     * possible (returns null); otherwise returns the system request to launch.
+     */
+    @RequiresApi(Build.VERSION_CODES.R)
+    suspend fun setTrashed(uris: List<Uri>, trashed: Boolean): IntentSender? = withContext(Dispatchers.IO) {
+        val failed = if (canTrashDirectly) {
+            val values = android.content.ContentValues().apply { put(MediaStore.MediaColumns.IS_TRASHED, if (trashed) 1 else 0) }
+            uris.filter { uri -> runCatching { context.contentResolver.update(uri, values, null, null) == 0 }.getOrDefault(true) }
+        } else {
+            uris
+        }
+        failed.filter(::isMediaUri).takeIf { it.isNotEmpty() }?.let { trashRequest(it, trashed) }
+    }
+
+    /** Deletes [uris] for good (the caller has already asked). Same direct/request split as [setTrashed]. */
+    @RequiresApi(Build.VERSION_CODES.R)
+    suspend fun delete(uris: List<Uri>): IntentSender? = withContext(Dispatchers.IO) {
+        val failed = if (canTrashDirectly) {
+            uris.filter { uri -> runCatching { context.contentResolver.delete(uri, null, null) == 0 }.getOrDefault(true) }
+        } else {
+            uris
+        }
+        failed.filter(::isMediaUri).takeIf { it.isNotEmpty() }?.let { deleteRequest(it) }
+    }
+
     /** IntentSender that moves [uris] into (or, with [trashed] = false, out of) the trash. */
     @RequiresApi(Build.VERSION_CODES.R)
-    fun trashRequest(uris: List<Uri>, trashed: Boolean): IntentSender =
+    private fun trashRequest(uris: List<Uri>, trashed: Boolean): IntentSender =
         MediaStore.createTrashRequest(context.contentResolver, uris, trashed).intentSender
 
     /** IntentSender that deletes trashed [uris] for good. */
     @RequiresApi(Build.VERSION_CODES.R)
-    fun deleteRequest(uris: List<Uri>): IntentSender =
+    private fun deleteRequest(uris: List<Uri>): IntentSender =
         MediaStore.createDeleteRequest(context.contentResolver, uris).intentSender
 
     /**
@@ -168,9 +205,9 @@ class TrashRepository @Inject constructor(
                     val path = c.getString(data) ?: continue
                     val type = c.getInt(mediaType)
                     result += TrashedItem(
-                        uri = ContentUris.withAppendedId(collection, c.getLong(id)),
+                        uri = ContentUris.withAppendedId(collectionFor(volume, type), c.getLong(id)),
                         displayName = originalName(c.getString(name) ?: path.substringAfterLast('/')),
-                        originalFolder = path.substringBeforeLast('/'),
+                        originalFolder = originalFolder(path),
                         size = c.getLong(size),
                         // DATE_EXPIRES is in seconds.
                         expiresAt = c.getLong(expires) * 1000,
@@ -196,26 +233,40 @@ class TrashRepository @Inject constructor(
                 collection,
                 arrayOf(
                     MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DATA, MediaStore.MediaColumns.VOLUME_NAME,
-                    MediaStore.Files.FileColumns.MEDIA_TYPE,
+                    MediaStore.Files.FileColumns.MEDIA_TYPE, MediaStore.MediaColumns.IS_PENDING,
                 ),
                 selection,
                 chunk.toTypedArray(),
                 null,
             )?.use { c ->
                 while (c.moveToNext()) {
+                    // Files this app just wrote can still be pending; trashing a pending row only
+                    // renames it. Leave them out so that prepare() scans (and thereby finalises) them.
+                    if (c.getInt(4) != 0) continue
                     val volume = c.getString(2) ?: MediaStore.VOLUME_EXTERNAL_PRIMARY
-                    // Trash/delete requests reject Files URIs for media; use the media collection instead.
-                    val base = when (c.getInt(3)) {
-                        MediaStore.Files.FileColumns.MEDIA_TYPE_IMAGE -> MediaStore.Images.Media.getContentUri(volume)
-                        MediaStore.Files.FileColumns.MEDIA_TYPE_VIDEO -> MediaStore.Video.Media.getContentUri(volume)
-                        MediaStore.Files.FileColumns.MEDIA_TYPE_AUDIO -> MediaStore.Audio.Media.getContentUri(volume)
-                        else -> MediaStore.Files.getContentUri(volume)
-                    }
-                    out[c.getString(1)] = ContentUris.withAppendedId(base, c.getLong(0))
+                    out[c.getString(1)] = ContentUris.withAppendedId(collectionFor(volume, c.getInt(3)), c.getLong(0))
                 }
             }
         }
         return out
+    }
+
+    /** Trash/delete requests reject Files URIs for media; use the media collection instead. */
+    private fun collectionFor(volume: String, mediaType: Int): Uri = when (mediaType) {
+        MediaStore.Files.FileColumns.MEDIA_TYPE_IMAGE -> MediaStore.Images.Media.getContentUri(volume)
+        MediaStore.Files.FileColumns.MEDIA_TYPE_VIDEO -> MediaStore.Video.Media.getContentUri(volume)
+        MediaStore.Files.FileColumns.MEDIA_TYPE_AUDIO -> MediaStore.Audio.Media.getContentUri(volume)
+        else -> MediaStore.Files.getContentUri(volume)
+    }
+
+    /** Maps a Files URI (as the media scanner returns it) to its media collection. */
+    private fun mediaUriFor(uri: Uri): Uri {
+        val id = ContentUris.parseId(uri)
+        val volume = uri.pathSegments.firstOrNull() ?: MediaStore.VOLUME_EXTERNAL_PRIMARY
+        if (isMediaUri(uri)) return uri
+        val type = context.contentResolver.query(ContentUris.withAppendedId(MediaStore.Files.getContentUri(volume), id), arrayOf(MediaStore.Files.FileColumns.MEDIA_TYPE), null, null, null)
+            ?.use { c -> if (c.moveToFirst()) c.getInt(0) else null } ?: return uri
+        return ContentUris.withAppendedId(collectionFor(volume, type), id)
     }
 
     private suspend fun scan(path: String): Uri? = withTimeoutOrNull(15_000) {
@@ -229,5 +280,10 @@ class TrashRepository @Inject constructor(
 
         /** Trashed files are renamed to ".trashed-<expiry>-<name>"; show the original name. */
         fun originalName(name: String): String = name.replace(trashedPrefix, "")
+
+        /** Newer Android versions keep trashed files under "<volume>/.trash-storage/<original folder>". */
+        fun originalFolder(path: String): String = path.substringBeforeLast('/').replaceFirst("/.trash-storage/", "/").removeSuffix("/.trash-storage")
+
+        fun isMediaUri(uri: Uri): Boolean = uri.pathSegments.any { it == "images" || it == "video" || it == "audio" }
     }
 }

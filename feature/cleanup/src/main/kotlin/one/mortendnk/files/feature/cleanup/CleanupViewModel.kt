@@ -223,8 +223,8 @@ class CleanupViewModel @Inject constructor(
                 val unresolved = prep.unresolved.toSet()
                 pending = files.filter { it.path !in unresolved }
                 pendingUris = if (trashed) prep.uris else emptyList()
-                val sender = if (trashed) trash.trashRequest(prep.uris, trashed = true) else trash.deleteRequest(prep.uris)
-                _events.send(CleanupEvent.Launch(sender, trash = trashed))
+                val sender = if (trashed) trash.setTrashed(prep.uris, trashed = true) else trash.delete(prep.uris)
+                if (sender != null) _events.send(CleanupEvent.Launch(sender, trash = trashed)) else onResult(trashed, ok = true)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -237,7 +237,7 @@ class CleanupViewModel @Inject constructor(
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || lastTrashed.isEmpty()) return
         val uris = lastTrashed
         lastTrashed = emptyList()
-        viewModelScope.launch { _events.send(CleanupEvent.Launch(trash.trashRequest(uris, trashed = false), trash = false)) }
+        viewModelScope.launch { trash.setTrashed(uris, trashed = false)?.let { _events.send(CleanupEvent.Launch(it, trash = false)) } }
     }
 
     /** Result of the system dialog. On success the items disappear from every list. */

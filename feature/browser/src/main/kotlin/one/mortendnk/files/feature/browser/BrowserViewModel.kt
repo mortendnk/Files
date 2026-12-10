@@ -519,7 +519,8 @@ class BrowserViewModel @Inject constructor(
             }
             pendingTrash = prep
             if (prep.uris.isNotEmpty()) {
-                send(BrowserEvent.LaunchIntentSender(trash.trashRequest(prep.uris, trashed = true), SenderPurpose.TRASH))
+                val sender = trash.setTrashed(prep.uris, trashed = true)
+                if (sender != null) send(BrowserEvent.LaunchIntentSender(sender, SenderPurpose.TRASH)) else onIntentSenderResult(SenderPurpose.TRASH, ok = true)
             } else if (prep.unresolved.isNotEmpty()) {
                 _dialog.value = BrowserDialog.TrashFallback(prep.unresolved)
             } else {
@@ -556,7 +557,10 @@ class BrowserViewModel @Inject constructor(
     fun undoTrash() {
         val uris = lastTrashedUris
         if (uris.isEmpty() || android.os.Build.VERSION.SDK_INT < 30) return
-        send(BrowserEvent.LaunchIntentSender(trash.trashRequest(uris, trashed = false), SenderPurpose.UNTRASH))
+        viewModelScope.launch {
+            val sender = trash.setTrashed(uris, trashed = false)
+            if (sender != null) send(BrowserEvent.LaunchIntentSender(sender, SenderPurpose.UNTRASH)) else onIntentSenderResult(SenderPurpose.UNTRASH, ok = true)
+        }
     }
 
     /** "Delete permanently": always asks, showing count and total size. */

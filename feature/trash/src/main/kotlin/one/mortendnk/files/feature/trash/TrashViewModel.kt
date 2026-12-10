@@ -82,7 +82,8 @@ class TrashViewModel @Inject constructor(private val trash: TrashRepository) : V
         viewModelScope.launch {
             trash.ensureOriginalFolders(items)
             pending = TrashAction.RESTORE to items.size
-            _events.send(TrashEvent.Launch(trash.trashRequest(items.map { it.uri }, trashed = false), TrashAction.RESTORE, items.size))
+            val sender = trash.setTrashed(items.map { it.uri }, trashed = false)
+            if (sender != null) _events.send(TrashEvent.Launch(sender, TrashAction.RESTORE, items.size)) else onResult(ok = true)
         }
     }
 
@@ -101,7 +102,8 @@ class TrashViewModel @Inject constructor(private val trash: TrashRepository) : V
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
         pending = TrashAction.DELETE to items.size
         viewModelScope.launch {
-            _events.send(TrashEvent.Launch(trash.deleteRequest(items.map { it.uri }), TrashAction.DELETE, items.size))
+            val sender = trash.delete(items.map { it.uri })
+            if (sender != null) _events.send(TrashEvent.Launch(sender, TrashAction.DELETE, items.size)) else onResult(ok = true)
         }
     }
 
