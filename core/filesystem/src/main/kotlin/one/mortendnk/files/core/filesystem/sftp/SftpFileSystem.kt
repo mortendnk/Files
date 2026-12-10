@@ -166,8 +166,12 @@ class SftpFileSystem(
         Response.StatusCode.INVALID_FILENAME -> FsException.InvalidName(path.substringAfterLast('/'))
         Response.StatusCode.OP_UNSUPPORTED -> FsException.Unsupported(e.message ?: "operation")
         Response.StatusCode.NO_CONNECTION, Response.StatusCode.CONNECITON_LOST -> FsException.ConnectionLost(e)
-        else -> FsException.Generic(e.message ?: "SFTP error", e)
+        // A request that was cut off by a dying transport carries no status code, only the cause.
+        else -> if (e.causedByTransport()) FsException.ConnectionLost(e) else FsException.Generic(e.message ?: "SFTP error", e)
     }
+
+    private fun Throwable.causedByTransport(): Boolean =
+        generateSequence(cause) { it.cause }.take(8).any { it is TransportException || it is ConnectionException || it is java.io.IOException }
 
     /** Runs [block] on the SFTP session, mapping server status codes for [path]. */
     private suspend fun <T> sftp(path: String, retry: Boolean = true, block: (SFTPClient) -> T): T =
