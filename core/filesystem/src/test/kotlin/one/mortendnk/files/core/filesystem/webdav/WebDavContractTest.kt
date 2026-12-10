@@ -66,6 +66,11 @@ open class WebDavContractTest : FileSystemContractTest() {
     }
 }
 
+/** Apache-style server that redirects collections without trailing slash. */
+class WebDavSlashRedirectTest : WebDavContractTest() {
+    override fun newServer() = FakeDavServer(FakeDavServer.Auth.DIGEST, slashRedirect = true).also { it.start() }
+}
+
 class WebDavBasicAuthTest : WebDavContractTest() {
     override fun newServer() = FakeDavServer(FakeDavServer.Auth.BASIC).also { it.start() }
     override fun config(password: String, options: Map<String, String>) =

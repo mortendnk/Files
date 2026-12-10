@@ -23,7 +23,11 @@ import java.util.Base64
  * If-None-Match, MKCOL, DELETE, MOVE and COPY with Overwrite, plus Basic or Digest authentication.
  * Real servers (rclone, Apache mod_dav) are covered by the Docker based tests in CI.
  */
-class FakeDavServer(private val auth: Auth = Auth.DIGEST) : Dispatcher() {
+/**
+ * @param slashRedirect behave like Apache mod_dir: a collection addressed without trailing slash
+ *   is answered with 301 to the same URL plus "/".
+ */
+class FakeDavServer(private val auth: Auth = Auth.DIGEST, private val slashRedirect: Boolean = false) : Dispatcher() {
 
     enum class Auth { NONE, BASIC, DIGEST }
 
@@ -75,6 +79,10 @@ class FakeDavServer(private val auth: Auth = Auth.DIGEST) : Dispatcher() {
         val p = path(request.url) ?: return status(404)
         // All state is only touched under this lock.
         return synchronized(this) {
+            if (slashRedirect && p != "/" && p in dirs && !request.url.encodedPath.endsWith("/")) {
+                return@synchronized MockResponse.Builder().code(301)
+                    .addHeader("Location", request.url.newBuilder().addPathSegment("").build().toString()).build()
+            }
             when (request.method) {
                 "PROPFIND" -> propfind(p, request.headers["Depth"] ?: "1")
                 "GET" -> get(p, request.headers["Range"])

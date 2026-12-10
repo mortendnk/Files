@@ -124,7 +124,21 @@ class WebDavFileSystem(
 
     // --- HTTP helpers ------------------------------------------------------------------------
 
-    private suspend fun execute(request: Request): Response = suspendCancellableCoroutine { cont ->
+    /**
+     * Apache (mod_dir) answers requests for a collection without trailing slash with a redirect to
+     * the same URL plus "/". Only that exact redirect is followed; any other one is reported as is.
+     */
+    private suspend fun execute(request: Request): Response {
+        val response = executeOnce(request)
+        if (response.code !in setOf(301, 302, 307, 308)) return response
+        val target = response.header("Location")?.let { request.url.resolve(it) }
+        val slashed = request.url.newBuilder().addPathSegment("").build()
+        if (target == null || target != slashed) return response
+        response.close()
+        return executeOnce(request.newBuilder().url(slashed).build())
+    }
+
+    private suspend fun executeOnce(request: Request): Response = suspendCancellableCoroutine { cont ->
         val call = client.newCall(request)
         cont.invokeOnCancellation { call.cancel() }
         call.enqueue(object : Callback {

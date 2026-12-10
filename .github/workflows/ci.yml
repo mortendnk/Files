@@ -73,7 +73,11 @@ jobs:
         run: ./gradlew :core:filesystem:testDebugUnitTest
       - name: Server logs
         if: failure()
-        run: docker compose -f tools/test-env/docker-compose.yml logs
+        run: |
+          docker compose -f tools/test-env/docker-compose.yml ps -a
+          docker compose -f tools/test-env/docker-compose.yml logs
+          docker compose -f tools/test-env/docker-compose.yml exec -T ftp sh -c 'ps; netstat -ltn' || true
+          curl -sv --max-time 10 --user testuser:testpass ftp://127.0.0.1:2121/ || true
       - uses: actions/upload-artifact@v7
         if: always()
         with:
