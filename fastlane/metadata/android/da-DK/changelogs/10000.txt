@@ -1,0 +1,1 @@
+Første version: filbrowser, systemets papirkurv med fortryd, netværksforbindelser (SMB, SFTP, FTP/FTPS, WebDAV), arkiver, indbyggede visninger, oprydning.

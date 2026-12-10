@@ -1,0 +1,27 @@
+Filer er en moderne filhåndtering med åben kildekode til Android. Ingen reklamer, ingen analyse, ingen sporing og ingen Google Play-tjenester.
+
+<b>Gennemse og organiser</b>
+• Intern lagerplads, SD-kort og USB-drev, som liste eller gitter med miniaturer
+• Faner, stilinje, historik frem/tilbage, bogmærker og søgning (også rekursivt)
+• Kopiér, flyt, omdøb (også mange filer på én gang), del, åbn med, genveje på startskærmen
+• Konflikter: erstat, behold begge eller spring over, eventuelt for alle filer
+• Handlinger kører i baggrunden med status og annuller; afbrudte overførsler efterlader aldrig halve filer
+
+<b>Sikker sletning</b>
+• "Slet" flytter filer til Androids papirkurv i 30 dage, med fortryd
+• "Slet permanent" spørger altid først og viser antal og datamængde
+
+<b>Netværk og arkiver</b>
+• SMB 2/3, SFTP, FTP/FTPS og WebDAV; adgangskoder og nøgler krypteres med Android Keystore
+• SSH-værtsnøgler og servercertifikater kontrolleres og fastholdes ved første forbindelse
+• Gennemse og udpak ZIP, 7z, TAR, RAR og mere, med beskyttelse mod ondsindede arkiver
+
+<b>Indbyggede visninger</b>
+Billeder, video, lyd, PDF, tekst og kode (med editor), CSV-tabeller, hurtigvisning af kontordokumenter, EPUB-bøger, APK-detaljer, skrifttyper og en hex-visning til alt andet. De virker også for filer på servere og i arkiver.
+
+<b>Ryd op</b>
+Find store filer, nøjagtige dubletter, lignende fotos og apps, du ikke længere bruger. Du gennemgår alt, og sletning går via papirkurven.
+
+Følger systemets tema med Dynamic Color og valgfri helt sort tilstand. Engelsk, tysk og dansk.
+
+Baseret på Material Files af Hai Zhang. Licenseret under GNU GPL version 3 eller senere.

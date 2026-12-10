@@ -1,0 +1,1 @@
+Erste Version: Dateibrowser, System-Papierkorb mit Rückgängig, Netzwerkverbindungen (SMB, SFTP, FTP/FTPS, WebDAV), Archive, eingebaute Viewer, Aufräumen.

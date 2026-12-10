@@ -1,0 +1,27 @@
+Dateien ist ein moderner Open-Source-Dateimanager für Android. Keine Werbung, keine Analyse, kein Tracking und keine Google-Play-Dienste.
+
+<b>Durchsuchen und ordnen</b>
+• Interner Speicher, SD-Karten und USB-Laufwerke, als Liste oder Raster mit Vorschaubildern
+• Tabs, Pfadleiste, Verlauf vor/zurück, Lesezeichen und Suche (auch rekursiv)
+• Kopieren, Verschieben, Umbenennen (auch viele Dateien auf einmal), Teilen, Öffnen mit, Verknüpfungen auf dem Startbildschirm
+• Konflikte: ersetzen, beide behalten oder überspringen, wahlweise für alle Dateien
+• Vorgänge laufen im Hintergrund mit Fortschritt und Abbrechen; abgebrochene Übertragungen hinterlassen keine halben Dateien
+
+<b>Sicheres Löschen</b>
+• „Löschen“ verschiebt Dateien für 30 Tage in den Papierkorb von Android, mit Rückgängig
+• „Endgültig löschen“ fragt immer nach und nennt Anzahl und Datenmenge
+
+<b>Netzwerk und Archive</b>
+• SMB 2/3, SFTP, FTP/FTPS und WebDAV; Passwörter und Schlüssel werden mit dem Android-Keystore verschlüsselt
+• SSH-Hostschlüssel und Serverzertifikate werden geprüft und beim ersten Verbinden festgehalten
+• ZIP, 7z, TAR, RAR und mehr durchsuchen und entpacken, mit Schutz vor bösartigen Archiven
+
+<b>Eingebaute Viewer</b>
+Bilder, Video, Audio, PDF, Text und Code (mit Editor), CSV-Tabellen, Schnellansicht für Office-Dokumente, EPUB-Bücher, APK-Details, Schriften und eine Hex-Ansicht für alles andere. Sie funktionieren auch für Dateien auf Servern und in Archiven.
+
+<b>Aufräumen</b>
+Große Dateien, exakte Duplikate, ähnliche Fotos und lange nicht genutzte Apps finden. Du entscheidest über alles, gelöscht wird über den Papierkorb.
+
+Folgt dem Systemdesign mit Dynamic Color und optionalem reinem Schwarz. Englisch, Deutsch und Dänisch.
+
+Basiert auf Material Files von Hai Zhang. Lizenziert unter der GNU GPL Version 3 oder später.

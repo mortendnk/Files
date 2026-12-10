@@ -1,0 +1,27 @@
+Files is a modern, open source file manager for Android. No ads, no analytics, no tracking and no Google Play Services.
+
+<b>Browse and organise</b>
+• Internal storage, SD cards and USB drives, as list or grid with thumbnails
+• Tabs, breadcrumbs, back/forward history, bookmarks and search (also recursive)
+• Copy, move, rename (also many files at once), share, open with, home screen shortcuts
+• Conflicts: replace, keep both or skip, optionally for all files
+• Operations run in the background with progress and cancel; cancelled transfers never leave half-written files
+
+<b>Safe deletion</b>
+• "Delete" moves files to the Android system trash for 30 days, with undo
+• "Delete permanently" always asks first and shows how many items and how much data are affected
+
+<b>Network and archives</b>
+• SMB 2/3, SFTP, FTP/FTPS and WebDAV; passwords and keys are encrypted with the Android Keystore
+• SSH host keys and server certificates are checked and pinned on first use
+• Browse and extract ZIP, 7z, TAR, RAR and more, with protection against malicious archives
+
+<b>Built-in viewers</b>
+Images, video, audio, PDF, text and code (with editor), CSV tables, a quick view for office documents, EPUB books, APK details, fonts and a hex view for everything else. They also work for files on servers and inside archives.
+
+<b>Clean up</b>
+Find large files, exact duplicates, similar photos and apps you no longer use. Everything is reviewed by you and goes through the trash.
+
+Follows the system theme with Dynamic Color and an optional pure black mode. English, German and Danish.
+
+Based on Material Files by Hai Zhang. Licensed under the GNU GPL version 3 or later.

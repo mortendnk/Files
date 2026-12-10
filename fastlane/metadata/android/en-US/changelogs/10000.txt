@@ -1,0 +1,1 @@
+First release: browser, system trash with undo, network connections (SMB, SFTP, FTP/FTPS, WebDAV), archives, built-in viewers, clean-up.
