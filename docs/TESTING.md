@@ -20,8 +20,9 @@
 | Provider contract tests — in-memory reference, local provider | JVM; local provider needs a POSIX host (CI, macOS, Linux) | `./gradlew :core:filesystem:testDebugUnitTest` |
 | Provider contract tests — SFTP, FTP/FTPS, WebDAV against **embedded** servers (Apache MINA SSHD, Apache FtpServer, MockWebServer) | any host, no Docker | same command |
 | Provider contract tests — SMB, SFTP, FTP/FTPS, WebDAV against **Docker** servers | CI job `contract`, or locally with Docker | `tools/test-env/up.sh && FILES_TEST_SERVERS=1 ./gradlew :core:filesystem:testDebugUnitTest` |
-| Instrumented tests (MediaStore, trash, permissions, local contract on Android, Compose UI flows) | emulator / device | `./gradlew connectedDebugAndroidTest` |
-| Screenshot tests | emulator | see `docs/screenshots/` |
+| Instrumented: `TrashRoundTripTest` (folder with text + image into the system trash and back), provider contract on internal and shared storage (`LocalFileSystemDeviceContractTest`, `SharedStorageDeviceContractTest`) | emulator / device | `./gradlew connectedDebugAndroidTest` |
+| Compose UI flows on the real app (`CoreFlowsTest`): create folder, both delete actions in the selection bar, delete to trash + undo, restore from the trash screen, permanent delete only after confirming | emulator / device (English locale) | `./gradlew :app:connectedDebugAndroidTest` |
+| Screenshots of all main screens, light / dark / pure black | emulator, scripted with `adb` (demo-mode status bar, generated sample files) | see `docs/screenshots/` |
 
 ## Test servers (Docker)
 
@@ -30,7 +31,7 @@ throw-away self-signed certificate (`certs/`) and an SSH key pair (`keys/`), bot
 
 | Server | Host port | Notes |
 |---|---|---|
-| Samba (SMB2/3, signing mandatory) | 1445 | shares `private` (user), `public` (guest), `Ümläut Freigabe`, user home |
+| Samba (SMB2/3, signing negotiated; mandatory signing locks out guests) | 1445 | shares `private` (user), `public` (guest), `Ümläut Freigabe`, user home |
 | OpenSSH SFTP | 2222 | password and ed25519 key auth |
 | vsftpd | 2121 (FTP + explicit FTPS), 2990 (implicit FTPS) | passive ports 30000–30019 |
 | rclone WebDAV | 8080 (HTTP), 8443 (HTTPS) | Basic auth |
