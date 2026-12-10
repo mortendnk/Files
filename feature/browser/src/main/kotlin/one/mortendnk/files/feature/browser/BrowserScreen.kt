@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -504,8 +505,8 @@ private fun Breadcrumbs(path: FsPath, volumeRoot: FsPath?, volumeLabel: String?,
     val crumbs = remember(path, volumeRoot) {
         generateSequence(path) { p -> if (p == volumeRoot) null else p.parent }.toList().reversed()
     }
-    val listState = rememberLazyListState()
-    LaunchedEffect(crumbs.size) { listState.scrollToItem(maxOf(0, crumbs.size - 1)) }
+    // Start at the last crumb; scrolling from an effect would run inside the parent's layout pass.
+    val listState = remember(crumbs.size) { LazyListState(firstVisibleItemIndex = maxOf(0, crumbs.size - 1)) }
     LazyRow(
         state = listState,
         contentPadding = PaddingValues(horizontal = Spacing.m),

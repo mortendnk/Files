@@ -18,7 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.NavigateBefore
@@ -38,7 +38,6 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -91,8 +90,7 @@ internal fun OfficeView(content: OfficeContent, onOpenWith: () -> Unit) {
 internal fun EbookView(book: EpubBook, chapter: Int, onChapter: (Int) -> Unit) {
     var size by rememberSaveable { mutableIntStateOf(18) }
     var menu by remember { mutableStateOf(false) }
-    val list = rememberLazyListState()
-    LaunchedEffect(chapter) { list.scrollToItem(0) }
+    val list = remember(chapter) { LazyListState() }
     val current = book.chapters[chapter]
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
