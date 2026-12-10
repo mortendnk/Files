@@ -100,3 +100,8 @@ Additions during provider work:
 | Archive passwords only in memory | Never persisted; asked again after process death |
 | SAF: refuse provider auto-renames | `createDocument` may pick "name (1)"; we verify and undo instead of writing elsewhere |
 | Own DocumentsProvider exposes only saved connections | Local/root are never served to other apps through it; document ids validated as normalized `FsPath` |
+| Kotlin stays on 2.4.x | Hilt 2.61 fails with Kotlin 2.5 metadata ("maximum supported version is 2.4.0"). Dependabot ignores Kotlin ≥ 2.5 until Hilt supports it. |
+| Cleanup only through MediaStore | Scans read MediaStore (covers all shared storage, fast, no file walk). Trash/delete requests need media-collection URIs (Images/Video/Audio), not Files URIs, or MediaProvider refuses them. Android/data and Android/obb are excluded. |
+| Similar photos: dHash on the system thumbnail | 64-bit difference hash from MediaStore's 96 px thumbnail, cached in Room by MediaStore ID + DATE_MODIFIED; single-linkage clustering with union-find, default distance ≤ 8. No ML library. |
+| WebDAV follows exactly one redirect | Apache answers folder URLs without trailing slash with 301 to the same URL plus "/". Only that redirect is followed; any other redirect is an error (no silent host changes with credentials). |
+| Incremental KSP off | KSP 2 incremental snapshots break regularly on Windows; full KSP runs cost a few seconds. |
