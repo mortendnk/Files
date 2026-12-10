@@ -8,3 +8,11 @@
 *.jar binary
 *.keystore binary
 *.jks binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.odt binary
+*.ods binary
+*.odp binary
+*.epub binary
+*.apk binary
