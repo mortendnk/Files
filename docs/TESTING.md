@@ -33,7 +33,7 @@ throw-away self-signed certificate (`certs/`) and an SSH key pair (`keys/`), bot
 |---|---|---|
 | Samba (SMB2/3, signing negotiated; mandatory signing locks out guests) | 1445 | shares `private` (user), `public` (guest), `Ümläut Freigabe`, user home |
 | OpenSSH SFTP | 2222 | password and ed25519 key auth |
-| vsftpd | 2121 (FTP + explicit FTPS), 2990 (implicit FTPS) | passive ports 30000–30019 |
+| vsftpd (Debian) | 2121 (FTP + explicit FTPS), 2990 (implicit FTPS) | passive ports 30000–30019 |
 | rclone WebDAV | 8080 (HTTP), 8443 (HTTPS) | Basic auth |
 | Apache mod_dav | 8081 (HTTP), 8444 (HTTPS) | `/basic` (Basic), `/digest` (Digest) |
 
