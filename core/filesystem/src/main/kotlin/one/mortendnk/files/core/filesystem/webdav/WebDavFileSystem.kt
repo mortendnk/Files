@@ -358,6 +358,9 @@ class WebDavFileSystem(
     }
 
     override suspend fun createDirectory(path: String) {
+        // RFC 4918 says MKCOL on an existing collection fails with 405, but some servers (rclone)
+        // answer 201 and leave it alone. Check first so callers can rely on AlreadyExists.
+        if (exists(path)) throw FsException.AlreadyExists(path)
         val response = execute(Request.Builder().url(dirUrl(path)).method("MKCOL", null).build())
         response.use {
             when {

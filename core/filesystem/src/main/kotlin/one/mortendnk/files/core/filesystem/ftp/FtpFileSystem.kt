@@ -159,13 +159,15 @@ class FtpFileSystem(
 
     private fun findEntry(conn: Conn, path: String): FTPFile? {
         if (path == "/") return FTPFile().apply { type = FTPFile.DIRECTORY_TYPE; name = "/" }
-        if (conn.has("MLST")) {
-            val f = conn.client.mlistFile(path)
-            if (f != null) return f
-            if (conn.client.replyCode in 500..559) return null
-        }
         val parent = path.substringBeforeLast('/').ifEmpty { "/" }
         val name = path.substringAfterLast('/')
+        // Some servers expand wildcards ("?", "*", "[") or decode "%xx" in MLST arguments and then
+        // describe a different entry. Trust MLST only for plain names whose answer names our file.
+        if (conn.has("MLST") && name.none { it in "?*[]%#" }) {
+            val f = conn.client.mlistFile(path)
+            if (f != null && (f.name == path || f.name == name || f.name?.endsWith("/$name") == true)) return f
+            if (f == null && conn.client.replyCode in 500..559) return null
+        }
         return listRaw(conn, parent)?.firstOrNull { it.name == name }
     }
 

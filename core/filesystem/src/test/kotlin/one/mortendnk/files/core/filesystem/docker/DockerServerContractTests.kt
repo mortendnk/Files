@@ -68,6 +68,9 @@ class SambaContractTest : DockerContractTest() {
     // Samba on Linux stores names as given, but SMB clients treat names case-insensitively.
     override val testRoot = "/private"
 
+    // The SMB protocol forbids \ / : * ? " < > | in names; the provider rejects them up front.
+    override val allowsWindowsReservedCharacters = false
+
     private fun config(credentials: Credentials = password()) =
         RemoteConfig(Protocol.SMB, host, 1445, credentials)
 

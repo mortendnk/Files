@@ -17,3 +17,7 @@
 -dontwarn javax.security.auth.login.**
 # commons-net creates FTP list parsers by class name.
 -keep class org.apache.commons.net.ftp.parser.** { *; }
+
+# smbj-rpc references java.rmi.UnmarshalException (not on Android) only when a DCE/RPC reply is
+# malformed; SmbFileSystem catches the resulting LinkageError and reports the share list as failed.
+-dontwarn java.rmi.**

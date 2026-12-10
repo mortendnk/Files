@@ -79,7 +79,9 @@ class SmbFileSystem(
     private fun connect(): Conn {
         val smbConfig = SmbConfig.builder()
             .withDialects(SMB2Dialect.SMB_3_1_1, SMB2Dialect.SMB_3_0_2, SMB2Dialect.SMB_3_0, SMB2Dialect.SMB_2_1, SMB2Dialect.SMB_2_0_2)
-            .withSigningRequired(config.options["signing"] != "enabled")
+            // Guest and anonymous sessions have no session key, so they cannot sign: requiring
+            // signing would make them impossible. They offer no integrity either way (see audit).
+            .withSigningRequired(config.options["signing"] != "enabled" && config.credentials is Credentials.Password)
             .withEncryptData(config.options["encrypt"] == "true")
             .withDfsEnabled(false)
             .withTimeout(config.readTimeoutMillis.toLong(), TimeUnit.MILLISECONDS)
@@ -200,7 +202,13 @@ class SmbFileSystem(
 
     private suspend fun listShares(): List<FileEntry> = holder.use { c ->
         val transport = SMBTransportFactories.SRVSVC.getTransport(c.session)
-        ServerService(transport).shares1
+        val shares = try {
+            ServerService(transport).shares1
+        } catch (e: LinkageError) {
+            // smbj-rpc throws java.rmi.UnmarshalException on malformed replies; Android has no java.rmi.
+            throw FsException.Unsupported("share list")
+        }
+        shares
             // Type 0 = disk share; hidden administrative shares end with "$".
             .filter { (it.type and 0xFFFF) == 0 && !it.netName.endsWith("$") }
             .mapNotNull { s -> runCatching { FsPath(id, "/").child(s.netName) }.getOrNull() }
