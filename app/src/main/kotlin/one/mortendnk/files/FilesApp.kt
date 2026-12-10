@@ -90,6 +90,8 @@ import one.mortendnk.files.feature.browser.browserScreen
 import one.mortendnk.files.feature.settings.LicensesRoute
 import one.mortendnk.files.feature.settings.SettingsRoute
 import one.mortendnk.files.feature.settings.settingsScreens
+import one.mortendnk.files.feature.cleanup.CleanupRoute
+import one.mortendnk.files.feature.cleanup.cleanupScreen
 import one.mortendnk.files.feature.viewer.ViewerRoute
 import one.mortendnk.files.feature.viewer.ViewerSource
 import one.mortendnk.files.feature.viewer.viewerScreen
@@ -195,7 +197,7 @@ private fun AppShell(viewModel: MainViewModel, requestedPath: MutableState<FsPat
             AppDestination.Trash -> navController.openTopLevel(TrashRoute)
             AppDestination.Settings -> navController.openTopLevel(SettingsRoute)
             AppDestination.Connections -> navController.openTopLevel(ConnectionsRoute)
-            AppDestination.Cleanup -> navController.openTopLevel(dest.route())
+            AppDestination.Cleanup -> navController.openTopLevel(CleanupRoute)
         }
     }
     val drawer: @Composable () -> Unit = { DrawerContent(viewModel, navigate) }
@@ -220,6 +222,11 @@ private fun AppShell(viewModel: MainViewModel, requestedPath: MutableState<FsPat
                 onOpenProperties = { path -> navController.navigate(PropertiesRoute(path.serialize())) },
                 openWith = { source -> (source as? ViewerSource.Fs)?.let { sharing(navController).openWithIntent(it.path) } },
                 share = { source -> (source as? ViewerSource.Fs)?.let { sharing(navController).shareIntent(listOf(it.path)) } },
+            )
+            cleanupScreen(
+                onOpenDrawer = { scope.launch { drawerState.open() } },
+                showDrawerButton = { !expanded },
+                onOpenFile = { path -> navController.navigate(ViewerRoute(path = path.serialize())) },
             )
             propertiesScreen(onBack = { navController.popBackStack() })
             trashScreen(onOpenDrawer = { scope.launch { drawerState.open() } }, showDrawerButton = { !expanded })
@@ -248,9 +255,6 @@ sealed interface AppDestination {
     data object Connections : AppDestination
     data object Settings : AppDestination
 }
-
-/** Destinations whose screens are not wired yet fall back to the browser. */
-private fun AppDestination.route(): Any = BrowserRoute()
 
 /** Top-level screens sit directly above the browser so Back returns to the files. */
 private fun NavHostController.openTopLevel(route: Any) {

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cleanup_title">Clean up</string>
+    <string name="cleanup_open_menu">Open menu</string>
+    <string name="cleanup_rescan">Scan again</string>
+    <string name="cleanup_tab_large">Large files</string>
+    <string name="cleanup_tab_duplicates">Duplicates</string>
+    <string name="cleanup_tab_similar">Similar photos</string>
+    <string name="cleanup_tab_apps">Unused apps</string>
+    <string name="cleanup_scanning">Scanning…</string>
+    <string name="cleanup_scan">Scan</string>
+    <string name="cleanup_trash">Move to trash</string>
+    <string name="cleanup_delete_forever">Delete permanently</string>
+    <string name="cleanup_delete_message">%1$s will be deleted. This cannot be undone.</string>
+    <string name="cleanup_undo">Undo</string>
+    <string name="cleanup_intro_large">Find files above the size set in Settings.</string>
+    <string name="cleanup_intro_duplicates">Find files with exactly the same content. Every copy except the oldest is preselected; check before deleting.</string>
+    <string name="cleanup_intro_similar">Find photos that look almost the same, such as bursts and retakes.</string>
+    <string name="cleanup_intro_apps">Find apps you have not opened for a long time.</string>
+    <string name="cleanup_usage_access">Seeing when apps were last used needs usage access.</string>
+    <string name="cleanup_grant_usage">Grant usage access</string>
+    <string name="cleanup_nothing_found">Nothing found</string>
+    <string name="cleanup_never_used">not used recently</string>
+    <string name="cleanup_app_info">%1$s · last used %2$s</string>
+    <string name="cleanup_uninstall">Uninstall</string>
+    <plurals name="cleanup_trashed">
+        <item quantity="one">%d item moved to trash</item>
+        <item quantity="other">%d items moved to trash</item>
+    </plurals>
+    <plurals name="cleanup_deleted">
+        <item quantity="one">%d item deleted</item>
+        <item quantity="other">%d items deleted</item>
+    </plurals>
+    <plurals name="cleanup_selected">
+        <item quantity="one">%1$d selected · %2$s</item>
+        <item quantity="other">%1$d selected · %2$s</item>
+    </plurals>
+    <plurals name="cleanup_delete_title">
+        <item quantity="one">Delete %d item permanently?</item>
+        <item quantity="other">Delete %d items permanently?</item>
+    </plurals>
+    <plurals name="cleanup_group">
+        <item quantity="one">%1$d file · %2$s</item>
+        <item quantity="other">%1$d files · %2$s</item>
+    </plurals>
+    <plurals name="cleanup_not_trashable">
+        <item quantity="one">%d file cannot be moved to the trash</item>
+        <item quantity="other">%d files cannot be moved to the trash</item>
+    </plurals>
+</resources>

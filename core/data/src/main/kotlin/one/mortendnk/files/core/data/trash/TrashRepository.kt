@@ -194,14 +194,24 @@ class TrashRepository @Inject constructor(
             val selection = MediaStore.MediaColumns.DATA + " IN (" + chunk.joinToString(",") { "?" } + ")"
             context.contentResolver.query(
                 collection,
-                arrayOf(MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DATA, MediaStore.MediaColumns.VOLUME_NAME),
+                arrayOf(
+                    MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DATA, MediaStore.MediaColumns.VOLUME_NAME,
+                    MediaStore.Files.FileColumns.MEDIA_TYPE,
+                ),
                 selection,
                 chunk.toTypedArray(),
                 null,
             )?.use { c ->
                 while (c.moveToNext()) {
                     val volume = c.getString(2) ?: MediaStore.VOLUME_EXTERNAL_PRIMARY
-                    out[c.getString(1)] = ContentUris.withAppendedId(MediaStore.Files.getContentUri(volume), c.getLong(0))
+                    // Trash/delete requests reject Files URIs for media; use the media collection instead.
+                    val base = when (c.getInt(3)) {
+                        MediaStore.Files.FileColumns.MEDIA_TYPE_IMAGE -> MediaStore.Images.Media.getContentUri(volume)
+                        MediaStore.Files.FileColumns.MEDIA_TYPE_VIDEO -> MediaStore.Video.Media.getContentUri(volume)
+                        MediaStore.Files.FileColumns.MEDIA_TYPE_AUDIO -> MediaStore.Audio.Media.getContentUri(volume)
+                        else -> MediaStore.Files.getContentUri(volume)
+                    }
+                    out[c.getString(1)] = ContentUris.withAppendedId(base, c.getLong(0))
                 }
             }
         }

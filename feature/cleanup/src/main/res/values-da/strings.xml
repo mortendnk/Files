@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cleanup_title">Ryd op</string>
+    <string name="cleanup_open_menu">Åbn menu</string>
+    <string name="cleanup_rescan">Søg igen</string>
+    <string name="cleanup_tab_large">Store filer</string>
+    <string name="cleanup_tab_duplicates">Dubletter</string>
+    <string name="cleanup_tab_similar">Lignende fotos</string>
+    <string name="cleanup_tab_apps">Ubrugte apps</string>
+    <string name="cleanup_scanning">Søger…</string>
+    <string name="cleanup_scan">Søg</string>
+    <string name="cleanup_trash">Flyt til papirkurv</string>
+    <string name="cleanup_delete_forever">Slet permanent</string>
+    <string name="cleanup_delete_message">%1$s slettes. Det kan ikke fortrydes.</string>
+    <string name="cleanup_undo">Fortryd</string>
+    <string name="cleanup_intro_large">Find filer over den størrelse, der er angivet i indstillingerne.</string>
+    <string name="cleanup_intro_duplicates">Find filer med præcis samme indhold. Alle kopier undtagen den ældste er valgt på forhånd; kontrollér før sletning.</string>
+    <string name="cleanup_intro_similar">Find fotos, der ser næsten ens ud, f.eks. serieoptagelser.</string>
+    <string name="cleanup_intro_apps">Find apps, du ikke har åbnet længe.</string>
+    <string name="cleanup_usage_access">For at se, hvornår apps sidst blev brugt, kræves adgang til brugsdata.</string>
+    <string name="cleanup_grant_usage">Giv adgang til brugsdata</string>
+    <string name="cleanup_nothing_found">Intet fundet</string>
+    <string name="cleanup_never_used">ikke brugt for nylig</string>
+    <string name="cleanup_app_info">%1$s · sidst brugt %2$s</string>
+    <string name="cleanup_uninstall">Afinstaller</string>
+    <plurals name="cleanup_trashed">
+        <item quantity="one">%d element flyttet til papirkurven</item>
+        <item quantity="other">%d elementer flyttet til papirkurven</item>
+    </plurals>
+    <plurals name="cleanup_deleted">
+        <item quantity="one">%d element slettet</item>
+        <item quantity="other">%d elementer slettet</item>
+    </plurals>
+    <plurals name="cleanup_selected">
+        <item quantity="one">%1$d valgt · %2$s</item>
+        <item quantity="other">%1$d valgt · %2$s</item>
+    </plurals>
+    <plurals name="cleanup_delete_title">
+        <item quantity="one">Slet %d element permanent?</item>
+        <item quantity="other">Slet %d elementer permanent?</item>
+    </plurals>
+    <plurals name="cleanup_group">
+        <item quantity="one">%1$d fil · %2$s</item>
+        <item quantity="other">%1$d filer · %2$s</item>
+    </plurals>
+    <plurals name="cleanup_not_trashable">
+        <item quantity="one">%d fil kan ikke flyttes til papirkurven</item>
+        <item quantity="other">%d filer kan ikke flyttes til papirkurven</item>
+    </plurals>
+</resources>

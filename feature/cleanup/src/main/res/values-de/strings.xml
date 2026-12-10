@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cleanup_title">Aufräumen</string>
+    <string name="cleanup_open_menu">Menü öffnen</string>
+    <string name="cleanup_rescan">Erneut suchen</string>
+    <string name="cleanup_tab_large">Große Dateien</string>
+    <string name="cleanup_tab_duplicates">Duplikate</string>
+    <string name="cleanup_tab_similar">Ähnliche Fotos</string>
+    <string name="cleanup_tab_apps">Ungenutzte Apps</string>
+    <string name="cleanup_scanning">Suche läuft…</string>
+    <string name="cleanup_scan">Suchen</string>
+    <string name="cleanup_trash">In den Papierkorb</string>
+    <string name="cleanup_delete_forever">Endgültig löschen</string>
+    <string name="cleanup_delete_message">%1$s werden gelöscht. Das kann nicht rückgängig gemacht werden.</string>
+    <string name="cleanup_undo">Rückgängig</string>
+    <string name="cleanup_intro_large">Findet Dateien über der in den Einstellungen festgelegten Größe.</string>
+    <string name="cleanup_intro_duplicates">Findet Dateien mit exakt gleichem Inhalt. Alle Kopien außer der ältesten sind vorausgewählt; prüfe vor dem Löschen.</string>
+    <string name="cleanup_intro_similar">Findet Fotos, die fast gleich aussehen, etwa Serienaufnahmen.</string>
+    <string name="cleanup_intro_apps">Findet Apps, die du lange nicht geöffnet hast.</string>
+    <string name="cleanup_usage_access">Um zu sehen, wann Apps zuletzt genutzt wurden, ist Zugriff auf Nutzungsdaten nötig.</string>
+    <string name="cleanup_grant_usage">Zugriff auf Nutzungsdaten erlauben</string>
+    <string name="cleanup_nothing_found">Nichts gefunden</string>
+    <string name="cleanup_never_used">nicht kürzlich genutzt</string>
+    <string name="cleanup_app_info">%1$s · zuletzt genutzt %2$s</string>
+    <string name="cleanup_uninstall">Deinstallieren</string>
+    <plurals name="cleanup_trashed">
+        <item quantity="one">%d Element in den Papierkorb verschoben</item>
+        <item quantity="other">%d Elemente in den Papierkorb verschoben</item>
+    </plurals>
+    <plurals name="cleanup_deleted">
+        <item quantity="one">%d Element gelöscht</item>
+        <item quantity="other">%d Elemente gelöscht</item>
+    </plurals>
+    <plurals name="cleanup_selected">
+        <item quantity="one">%1$d ausgewählt · %2$s</item>
+        <item quantity="other">%1$d ausgewählt · %2$s</item>
+    </plurals>
+    <plurals name="cleanup_delete_title">
+        <item quantity="one">%d Element endgültig löschen?</item>
+        <item quantity="other">%d Elemente endgültig löschen?</item>
+    </plurals>
+    <plurals name="cleanup_group">
+        <item quantity="one">%1$d Datei · %2$s</item>
+        <item quantity="other">%1$d Dateien · %2$s</item>
+    </plurals>
+    <plurals name="cleanup_not_trashable">
+        <item quantity="one">%d Datei kann nicht in den Papierkorb verschoben werden</item>
+        <item quantity="other">%d Dateien können nicht in den Papierkorb verschoben werden</item>
+    </plurals>
+</resources>
