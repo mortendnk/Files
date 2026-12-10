@@ -175,7 +175,16 @@ class FtpFileSystem(
         val files = if (conn.has("MLST")) conn.client.mlistDir(path) else {
             // LIST interprets arguments starting with "-" as options; our paths always start with "/".
             conn.client.changeWorkingDirectory(path).let { ok -> if (!ok) return null }
-            conn.client.listFiles()
+            // Without "-a" many servers (vsftpd, ProFTPD) leave out dot files, including our own
+            // ".files-partial-…" temp files. A server that rejects the option gets a plain LIST.
+            conn.client.listHiddenFiles = true
+            val all = conn.client.listFiles()
+            if (all.isEmpty() && !FTPReply.isPositiveCompletion(conn.client.replyCode)) {
+                conn.client.listHiddenFiles = false
+                conn.client.listFiles()
+            } else {
+                all
+            }
         }
         if (!FTPReply.isPositiveCompletion(conn.client.replyCode) && files.isEmpty()) return null
         return files
