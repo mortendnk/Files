@@ -20,8 +20,8 @@
     <string name="cleanup_usage_access">For at se, hvornår apps sidst blev brugt, kræves adgang til brugsdata.</string>
     <string name="cleanup_grant_usage">Giv adgang til brugsdata</string>
     <string name="cleanup_nothing_found">Intet fundet</string>
-    <string name="cleanup_never_used">ikke brugt for nylig</string>
-    <string name="cleanup_app_info">%1$s · sidst brugt %2$s</string>
+    <string name="cleanup_never_used">ikke brugt siden målingen begyndte</string>
+    <string name="cleanup_app_info">%1$s · %2$s</string>
     <string name="cleanup_uninstall">Afinstaller</string>
     <plurals name="cleanup_trashed">
         <item quantity="one">%d element flyttet til papirkurven</item>
@@ -46,5 +46,36 @@
     <plurals name="cleanup_not_trashable">
         <item quantity="one">%d fil kan ikke flyttes til papirkurven</item>
         <item quantity="other">%d filer kan ikke flyttes til papirkurven</item>
+    </plurals>
+    <string name="cleanup_tab_overview">Oversigt</string>
+    <string name="cleanup_cancel">Annuller</string>
+    <string name="cleanup_overview_intro">Søgningen kører kun på denne enhed. Intet slettes uden dit valg.</string>
+    <string name="cleanup_scan_all">Søg i alt</string>
+    <string name="cleanup_usage_access_short">Kræver adgang til brugsdata</string>
+    <string name="cleanup_not_scanned">Ikke søgt endnu</string>
+    <string name="cleanup_keep">Behold</string>
+    <string name="cleanup_filter_all">Alle</string>
+    <string name="cleanup_filter_images">Billeder</string>
+    <string name="cleanup_filter_videos">Videoer</string>
+    <string name="cleanup_filter_audio">Lyd</string>
+    <string name="cleanup_filter_documents">Dokumenter</string>
+    <string name="cleanup_filter_archives">Arkiver</string>
+    <string name="cleanup_filter_other">Andet</string>
+    <string name="cleanup_last_used">sidst brugt %1$s</string>
+    <plurals name="cleanup_count_files">
+        <item quantity="one">%d fil</item>
+        <item quantity="other">%d filer</item>
+    </plurals>
+    <plurals name="cleanup_count_apps">
+        <item quantity="one">%d app</item>
+        <item quantity="other">%d apps</item>
+    </plurals>
+    <plurals name="cleanup_count_groups">
+        <item quantity="one">%d gruppe</item>
+        <item quantity="other">%d grupper</item>
+    </plurals>
+    <plurals name="cleanup_scan_failed">
+        <item quantity="one">Søgningen mislykkedes</item>
+        <item quantity="other">Søgningen mislykkedes</item>
     </plurals>
 </resources>

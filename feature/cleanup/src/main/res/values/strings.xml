@@ -20,8 +20,8 @@
     <string name="cleanup_usage_access">Seeing when apps were last used needs usage access.</string>
     <string name="cleanup_grant_usage">Grant usage access</string>
     <string name="cleanup_nothing_found">Nothing found</string>
-    <string name="cleanup_never_used">not used recently</string>
-    <string name="cleanup_app_info">%1$s · last used %2$s</string>
+    <string name="cleanup_never_used">not used since tracking began</string>
+    <string name="cleanup_app_info">%1$s · %2$s</string>
     <string name="cleanup_uninstall">Uninstall</string>
     <plurals name="cleanup_trashed">
         <item quantity="one">%d item moved to trash</item>
@@ -46,5 +46,36 @@
     <plurals name="cleanup_not_trashable">
         <item quantity="one">%d file cannot be moved to the trash</item>
         <item quantity="other">%d files cannot be moved to the trash</item>
+    </plurals>
+    <string name="cleanup_tab_overview">Overview</string>
+    <string name="cleanup_cancel">Cancel</string>
+    <string name="cleanup_overview_intro">Scans run on this device only. Nothing is deleted without your choice.</string>
+    <string name="cleanup_scan_all">Scan all</string>
+    <string name="cleanup_usage_access_short">Needs usage access</string>
+    <string name="cleanup_not_scanned">Not scanned yet</string>
+    <string name="cleanup_keep">Keep</string>
+    <string name="cleanup_filter_all">All</string>
+    <string name="cleanup_filter_images">Images</string>
+    <string name="cleanup_filter_videos">Videos</string>
+    <string name="cleanup_filter_audio">Audio</string>
+    <string name="cleanup_filter_documents">Documents</string>
+    <string name="cleanup_filter_archives">Archives</string>
+    <string name="cleanup_filter_other">Other</string>
+    <string name="cleanup_last_used">last used %1$s</string>
+    <plurals name="cleanup_count_files">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+    <plurals name="cleanup_count_apps">
+        <item quantity="one">%d app</item>
+        <item quantity="other">%d apps</item>
+    </plurals>
+    <plurals name="cleanup_count_groups">
+        <item quantity="one">%d group</item>
+        <item quantity="other">%d groups</item>
+    </plurals>
+    <plurals name="cleanup_scan_failed">
+        <item quantity="one">The scan failed</item>
+        <item quantity="other">The scan failed</item>
     </plurals>
 </resources>

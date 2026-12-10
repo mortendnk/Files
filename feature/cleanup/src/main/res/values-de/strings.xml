@@ -20,8 +20,8 @@
     <string name="cleanup_usage_access">Um zu sehen, wann Apps zuletzt genutzt wurden, ist Zugriff auf Nutzungsdaten nötig.</string>
     <string name="cleanup_grant_usage">Zugriff auf Nutzungsdaten erlauben</string>
     <string name="cleanup_nothing_found">Nichts gefunden</string>
-    <string name="cleanup_never_used">nicht kürzlich genutzt</string>
-    <string name="cleanup_app_info">%1$s · zuletzt genutzt %2$s</string>
+    <string name="cleanup_never_used">seit Messbeginn nicht verwendet</string>
+    <string name="cleanup_app_info">%1$s · %2$s</string>
     <string name="cleanup_uninstall">Deinstallieren</string>
     <plurals name="cleanup_trashed">
         <item quantity="one">%d Element in den Papierkorb verschoben</item>
@@ -46,5 +46,36 @@
     <plurals name="cleanup_not_trashable">
         <item quantity="one">%d Datei kann nicht in den Papierkorb verschoben werden</item>
         <item quantity="other">%d Dateien können nicht in den Papierkorb verschoben werden</item>
+    </plurals>
+    <string name="cleanup_tab_overview">Übersicht</string>
+    <string name="cleanup_cancel">Abbrechen</string>
+    <string name="cleanup_overview_intro">Die Suche läuft nur auf diesem Gerät. Nichts wird ohne deine Auswahl gelöscht.</string>
+    <string name="cleanup_scan_all">Alles durchsuchen</string>
+    <string name="cleanup_usage_access_short">Braucht Zugriff auf Nutzungsdaten</string>
+    <string name="cleanup_not_scanned">Noch nicht durchsucht</string>
+    <string name="cleanup_keep">Behalten</string>
+    <string name="cleanup_filter_all">Alle</string>
+    <string name="cleanup_filter_images">Bilder</string>
+    <string name="cleanup_filter_videos">Videos</string>
+    <string name="cleanup_filter_audio">Audio</string>
+    <string name="cleanup_filter_documents">Dokumente</string>
+    <string name="cleanup_filter_archives">Archive</string>
+    <string name="cleanup_filter_other">Sonstige</string>
+    <string name="cleanup_last_used">zuletzt genutzt %1$s</string>
+    <plurals name="cleanup_count_files">
+        <item quantity="one">%d Datei</item>
+        <item quantity="other">%d Dateien</item>
+    </plurals>
+    <plurals name="cleanup_count_apps">
+        <item quantity="one">%d App</item>
+        <item quantity="other">%d Apps</item>
+    </plurals>
+    <plurals name="cleanup_count_groups">
+        <item quantity="one">%d Gruppe</item>
+        <item quantity="other">%d Gruppen</item>
+    </plurals>
+    <plurals name="cleanup_scan_failed">
+        <item quantity="one">Die Suche ist fehlgeschlagen</item>
+        <item quantity="other">Die Suche ist fehlgeschlagen</item>
     </plurals>
 </resources>

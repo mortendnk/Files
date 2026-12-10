@@ -41,6 +41,9 @@ data class CleanupFile(
     val size: Long,
     val modified: Long,
     val mime: String?,
+    /** Pixels for images (0 if unknown); used to keep the best of similar photos. */
+    val width: Int = 0,
+    val height: Int = 0,
 )
 
 data class AppUsage(
@@ -73,12 +76,14 @@ class CleanupRepository @Inject constructor(
         val projection = arrayOf(
             MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DATA, MediaStore.MediaColumns.SIZE,
             MediaStore.MediaColumns.DATE_MODIFIED, MediaStore.MediaColumns.MIME_TYPE,
+            MediaStore.MediaColumns.WIDTH, MediaStore.MediaColumns.HEIGHT,
         )
         val out = ArrayList<CleanupFile>()
         resolver.query(filesUri, projection, selection, args, order)?.use { c ->
             while (c.moveToNext()) {
                 val data = c.getString(1) ?: continue
                 if (!includeHidden && data.split('/').any { it.startsWith(".") }) continue
+                if (EXCLUDED.containsMatchIn(data)) continue
                 val path = runCatching { FsPath(FileSystemId.Local, FsPath.normalize(data)) }.getOrNull() ?: continue
                 out += CleanupFile(
                     uri = ContentUris.withAppendedId(filesUri, c.getLong(0)),
@@ -86,6 +91,8 @@ class CleanupRepository @Inject constructor(
                     size = c.getLong(2),
                     modified = c.getLong(3) * 1000,
                     mime = c.getString(4),
+                    width = c.getInt(5),
+                    height = c.getInt(6),
                 )
             }
         }
@@ -93,6 +100,11 @@ class CleanupRepository @Inject constructor(
     }
 
     // Folders have MIME type null and size 0 in MediaStore; trashed and pending rows are excluded by default.
+    private companion object {
+        /** App-private storage is never a cleanup target. */
+        val EXCLUDED = Regex("/Android/(data|obb)(/|$)")
+    }
+
     private val fileClause = "${MediaStore.MediaColumns.MIME_TYPE} IS NOT NULL"
 
     suspend fun largeFiles(minBytes: Long, includeHidden: Boolean): List<CleanupFile> = withContext(Dispatchers.IO) {
@@ -165,8 +177,9 @@ class CleanupRepository @Inject constructor(
         if (ids.size < 900) photoHashes.retainOnly(ids)
         val hashed = images.filter { ContentUris.parseId(it.uri) in hashes }
         DHash.cluster(hashed, { hashes.getValue(ContentUris.parseId(it.uri)) }, maxDistance)
-            .map { g -> g.sortedByDescending { it.size } }
-            .sortedByDescending { it.size }
+            // Highest resolution first: that one is kept by default.
+            .map { g -> g.sortedWith(compareByDescending<CleanupFile> { it.width.toLong() * it.height }.thenByDescending { it.size }) }
+            .sortedByDescending { g -> g.drop(1).sumOf { it.size } }
     }
 
     private fun dHash(uri: Uri): Long? = runCatching {

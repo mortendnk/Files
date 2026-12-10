@@ -227,6 +227,8 @@ private fun AppShell(viewModel: MainViewModel, requestedPath: MutableState<FsPat
                 onOpenDrawer = { scope.launch { drawerState.open() } },
                 showDrawerButton = { !expanded },
                 onOpenFile = { path -> navController.navigate(ViewerRoute(path = path.serialize())) },
+                // Pushed on top, so that Back returns to the scan results.
+                onOpenFolder = { path -> navController.navigate(BrowserRoute(path.serialize())) },
             )
             propertiesScreen(onBack = { navController.popBackStack() })
             trashScreen(onOpenDrawer = { scope.launch { drawerState.open() } }, showDrawerButton = { !expanded })
