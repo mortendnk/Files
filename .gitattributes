@@ -1,0 +1,10 @@
+# Normalise line endings; files used inside Linux containers must stay LF on every checkout.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.webp binary
+*.jar binary
+*.keystore binary
+*.jks binary
