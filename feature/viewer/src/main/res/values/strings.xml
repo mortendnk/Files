@@ -19,4 +19,18 @@
     <string name="viewer_table_partial">Only the first rows are shown.</string>
     <string name="viewer_hex_partial">Showing the first %1$s of %2$s.</string>
     <string name="viewer_no_builtin">There is no built-in viewer for this type.</string>
+    <string name="viewer_unreadable">This file could not be read. It may be damaged.</string>
+    <string name="viewer_office_quick">Quick view: text and tables only.</string>
+    <string name="viewer_previous_chapter">Previous chapter</string>
+    <string name="viewer_next_chapter">Next chapter</string>
+    <string name="viewer_smaller_text">Smaller text</string>
+    <string name="viewer_larger_text">Larger text</string>
+    <string name="viewer_install">Install</string>
+    <string name="viewer_apk_version">Version</string>
+    <string name="viewer_apk_installed">Installed version</string>
+    <string name="viewer_apk_sdk">Android API level</string>
+    <string name="viewer_apk_signers">Signing certificates (SHA-256)</string>
+    <string name="viewer_apk_unsigned">Not signed</string>
+    <string name="viewer_apk_permissions">Permissions (%1$d)</string>
+    <string name="viewer_font_sample">The quick brown fox jumps over the lazy dog</string>
 </resources>

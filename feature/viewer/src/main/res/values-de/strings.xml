@@ -19,4 +19,18 @@
     <string name="viewer_table_partial">Nur die ersten Zeilen werden angezeigt.</string>
     <string name="viewer_hex_partial">Die ersten %1$s von %2$s werden angezeigt.</string>
     <string name="viewer_no_builtin">Für diesen Typ gibt es keinen eingebauten Betrachter.</string>
+    <string name="viewer_unreadable">Die Datei konnte nicht gelesen werden. Sie ist möglicherweise beschädigt.</string>
+    <string name="viewer_office_quick">Schnellansicht: nur Text und Tabellen.</string>
+    <string name="viewer_previous_chapter">Vorheriges Kapitel</string>
+    <string name="viewer_next_chapter">Nächstes Kapitel</string>
+    <string name="viewer_smaller_text">Kleinere Schrift</string>
+    <string name="viewer_larger_text">Größere Schrift</string>
+    <string name="viewer_install">Installieren</string>
+    <string name="viewer_apk_version">Version</string>
+    <string name="viewer_apk_installed">Installierte Version</string>
+    <string name="viewer_apk_sdk">Android-API-Level</string>
+    <string name="viewer_apk_signers">Signaturzertifikate (SHA-256)</string>
+    <string name="viewer_apk_unsigned">Nicht signiert</string>
+    <string name="viewer_apk_permissions">Berechtigungen (%1$d)</string>
+    <string name="viewer_font_sample">Victor jagt zwölf Boxkämpfer quer über den großen Sylter Deich</string>
 </resources>

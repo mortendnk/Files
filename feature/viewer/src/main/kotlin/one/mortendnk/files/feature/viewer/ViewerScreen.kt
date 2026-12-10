@@ -181,9 +181,20 @@ fun ViewerScreen(
                         }
                         TextButton(onClick = { launch(openWith(source)) }) { Text(stringResource(R.string.viewer_open_with)) }
                     }
-                    ViewerKind.EXTERNAL -> FileCard(source, s.type?.mimeType, Icons.Outlined.InsertDriveFile) {
+                    ViewerKind.EXTERNAL -> FileCard(
+                        source, s.type?.mimeType, Icons.Outlined.InsertDriveFile,
+                        message = stringResource(if (s.unreadable) R.string.viewer_unreadable else R.string.viewer_no_builtin),
+                    ) {
                         FilledTonalButton(onClick = { launch(openWith(source)) }) { Text(stringResource(R.string.viewer_open_with)) }
                     }
+                    ViewerKind.OFFICE -> s.office?.let { OfficeView(it) { launch(openWith(source)) } }
+                        ?: CircularProgressIndicator(Modifier.align(Alignment.Center))
+                    ViewerKind.EBOOK -> s.book?.let { EbookView(it, s.chapter, viewModel::openChapter) }
+                        ?: CircularProgressIndicator(Modifier.align(Alignment.Center))
+                    ViewerKind.APK -> s.apk?.let { ApkView(it) { launch(openWith(source)) } }
+                        ?: CircularProgressIndicator(Modifier.align(Alignment.Center))
+                    ViewerKind.FONT -> s.fontFile?.let { FontView(it) }
+                        ?: CircularProgressIndicator(Modifier.align(Alignment.Center))
                     ViewerKind.HEX -> s.hex?.let { HexView(it, source.size) }
                 }
             }
@@ -323,9 +334,14 @@ private fun TextView(doc: TextDocument, editing: Boolean, mono: Boolean, onEdit:
 @Composable
 private fun TableView(doc: TextDocument) {
     val rows = remember(doc.text) { Csv.parse(doc.text, maxRows = 5000) }
+    RowsTable(rows, partial = doc.truncated || rows.size >= 5000)
+}
+
+@Composable
+internal fun RowsTable(rows: List<List<String>>, partial: Boolean) {
     val columns = rows.maxOfOrNull { it.size } ?: 0
     Column(Modifier.fillMaxSize()) {
-        if (doc.truncated || rows.size >= 5000) Notice(stringResource(R.string.viewer_table_partial))
+        if (partial) Notice(stringResource(R.string.viewer_table_partial))
         LazyColumn(Modifier.fillMaxSize().horizontalScroll(rememberScrollState())) {
             itemsIndexed(rows) { i, row ->
                 Row(Modifier.background(if (i == 0) MaterialTheme.colorScheme.surfaceContainerHigh else Color.Transparent)) {
@@ -362,7 +378,13 @@ private fun HexView(bytes: ByteArray, size: Long) {
 }
 
 @Composable
-private fun FileCard(source: ViewerSource, mime: String?, icon: androidx.compose.ui.graphics.vector.ImageVector, actions: @Composable () -> Unit) {
+internal fun FileCard(
+    source: ViewerSource,
+    mime: String?,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    message: String = stringResource(R.string.viewer_no_builtin),
+    actions: @Composable () -> Unit,
+) {
     Column(
         Modifier.fillMaxSize().padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -376,14 +398,14 @@ private fun FileCard(source: ViewerSource, mime: String?, icon: androidx.compose
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(24.dp))
-        Text(stringResource(R.string.viewer_no_builtin), style = MaterialTheme.typography.bodyMedium)
+        Text(message, style = MaterialTheme.typography.bodyMedium)
         Spacer(Modifier.height(16.dp))
         actions()
     }
 }
 
 @Composable
-private fun Notice(text: String) {
+internal fun Notice(text: String) {
     Surface(color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.fillMaxWidth()) {
         Text(text, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
     }

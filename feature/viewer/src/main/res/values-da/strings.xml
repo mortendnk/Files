@@ -19,4 +19,18 @@
     <string name="viewer_table_partial">Kun de første rækker vises.</string>
     <string name="viewer_hex_partial">Viser de første %1$s af %2$s.</string>
     <string name="viewer_no_builtin">Der er ingen indbygget fremviser til denne type.</string>
+    <string name="viewer_unreadable">Filen kunne ikke læses. Den er muligvis beskadiget.</string>
+    <string name="viewer_office_quick">Hurtigvisning: kun tekst og tabeller.</string>
+    <string name="viewer_previous_chapter">Forrige kapitel</string>
+    <string name="viewer_next_chapter">Næste kapitel</string>
+    <string name="viewer_smaller_text">Mindre tekst</string>
+    <string name="viewer_larger_text">Større tekst</string>
+    <string name="viewer_install">Installer</string>
+    <string name="viewer_apk_version">Version</string>
+    <string name="viewer_apk_installed">Installeret version</string>
+    <string name="viewer_apk_sdk">Android API-niveau</string>
+    <string name="viewer_apk_signers">Signeringscertifikater (SHA-256)</string>
+    <string name="viewer_apk_unsigned">Ikke signeret</string>
+    <string name="viewer_apk_permissions">Tilladelser (%1$d)</string>
+    <string name="viewer_font_sample">Høj bly gom vandt fræk sexquiz på wc</string>
 </resources>

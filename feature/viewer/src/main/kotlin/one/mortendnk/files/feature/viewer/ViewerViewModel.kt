@@ -39,7 +39,7 @@ import javax.inject.Inject
 @Serializable
 data class ViewerRoute(val path: String? = null, val uri: String? = null)
 
-enum class ViewerKind { IMAGE, VIDEO, AUDIO, PDF, TEXT, TABLE, ARCHIVE, EXTERNAL, HEX }
+enum class ViewerKind { IMAGE, VIDEO, AUDIO, PDF, TEXT, TABLE, ARCHIVE, OFFICE, EBOOK, APK, FONT, EXTERNAL, HEX }
 
 data class TextDocument(
     val text: String,
@@ -62,6 +62,13 @@ data class ViewerState(
     val saving: Boolean = false,
     val dirty: Boolean = false,
     val saved: Boolean = false,
+    val office: OfficeContent? = null,
+    val book: EpubBook? = null,
+    val chapter: Int = 0,
+    val apk: ApkInfo? = null,
+    val fontFile: java.io.File? = null,
+    /** The special viewer could not read the file; it is shown as a plain file card instead. */
+    val unreadable: Boolean = false,
 )
 
 @HiltViewModel
@@ -90,6 +97,19 @@ class ViewerViewModel @Inject constructor(
                 ViewerKind.TEXT, ViewerKind.TABLE -> loadText(source)
                 ViewerKind.HEX, ViewerKind.EXTERNAL -> _state.update { it.copy(hex = head?.copyOf(minOf(head.size, HEX_BYTES))) }
                 ViewerKind.IMAGE -> loadSiblings()
+                ViewerKind.OFFICE -> loadSpecial { it.copy(office = OfficeText.extract(source.name, source.open())) }
+                ViewerKind.EBOOK -> loadSpecial { it.copy(book = Epub.parse(source.open())) }
+                ViewerKind.APK -> loadSpecial {
+                    val (file, temp) = CacheCopy.fileFor(context, source, ".apk")
+                    try { it.copy(apk = Packages.read(context, file)) } finally { if (temp) file.delete() }
+                }
+                ViewerKind.FONT -> loadSpecial {
+                    val (file, temp) = CacheCopy.fileFor(context, source, "." + source.name.substringAfterLast('.', "ttf"))
+                    if (temp) tempFiles += file
+                    // Fails for formats Android cannot load (e.g. WOFF); then the file card is shown.
+                    android.graphics.Typeface.createFromFile(file)
+                    it.copy(fontFile = file)
+                }
                 else -> Unit
             }
         } catch (e: FsException) {
@@ -118,6 +138,12 @@ class ViewerViewModel @Inject constructor(
         FileCategory.TEXT, FileCategory.CODE, FileCategory.MARKDOWN, FileCategory.STRUCTURED -> ViewerKind.TEXT
         FileCategory.TABLE -> ViewerKind.TABLE
         FileCategory.ARCHIVE -> ViewerKind.ARCHIVE
+        FileCategory.OFFICE_DOCUMENT, FileCategory.OFFICE_SPREADSHEET, FileCategory.OFFICE_PRESENTATION ->
+            if (type.mimeType.contains("openxmlformats") || type.mimeType.contains("opendocument")) ViewerKind.OFFICE else ViewerKind.EXTERNAL
+        FileCategory.EBOOK -> if (type.mimeType == "application/epub+zip") ViewerKind.EBOOK else ViewerKind.EXTERNAL
+        // Split bundles (APKS/XAPK) are ZIPs of APKs: browsed like an archive, each APK inside shows its info.
+        FileCategory.APK -> if (type.mimeType == "application/vnd.android.package-archive") ViewerKind.APK else ViewerKind.ARCHIVE
+        FileCategory.FONT -> ViewerKind.FONT
         FileCategory.OTHER -> if (head != null && looksLikeText(head)) ViewerKind.TEXT else ViewerKind.HEX
         else -> ViewerKind.EXTERNAL
     }
@@ -131,6 +157,24 @@ class ViewerViewModel @Inject constructor(
             TextDocument(text, charset, truncated, editable = !truncated && source.writable && source is ViewerSource.Fs)
         }
         _state.update { it.copy(text = doc) }
+    }
+
+    private val tempFiles = ArrayList<java.io.File>()
+
+    /** Loads a type-specific model on IO; a broken or hostile file falls back to the file card. */
+    private suspend fun loadSpecial(block: (ViewerState) -> ViewerState) {
+        val current = _state.value
+        val next = withContext(Dispatchers.IO) { runCatching { block(current) } }
+        next.onSuccess { n -> _state.update { n } }
+            .onFailure { _state.update { it.copy(kind = ViewerKind.EXTERNAL, unreadable = true) } }
+    }
+
+    fun openChapter(index: Int) = _state.update { s ->
+        s.copy(chapter = index.coerceIn(0, (s.book?.chapters?.size ?: 1) - 1))
+    }
+
+    override fun onCleared() {
+        tempFiles.forEach { it.delete() }
     }
 
     private fun loadSiblings() = viewModelScope.launch {
