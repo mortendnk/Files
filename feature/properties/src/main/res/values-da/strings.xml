@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="properties_title">Egenskaber</string>
+    <string name="properties_back">Tilbage</string>
+    <string name="properties_name">Navn</string>
+    <string name="properties_location">Placering</string>
+    <string name="properties_type">Type</string>
+    <string name="properties_type_link">Symbolsk link</string>
+    <string name="properties_type_folder">Mappe</string>
+    <string name="properties_link_target">Linkmål</string>
+    <string name="properties_size">Størrelse</string>
+    <string name="properties_contents">Indhold</string>
+    <string name="properties_contents_value">%1$d filer, %2$d mapper, %3$s</string>
+    <string name="properties_unreadable">%1$d mapper kunne ikke læses</string>
+    <string name="properties_modified">Ændret</string>
+    <string name="properties_created">Oprettet</string>
+    <string name="properties_accessed">Sidst åbnet</string>
+    <string name="properties_owner">Ejer : gruppe</string>
+    <string name="properties_mode">Tilladelser</string>
+    <string name="properties_checksums">Kontrolsummer</string>
+    <string name="properties_compute">Beregn</string>
+    <string name="properties_compare">Sammenlign med en kontrolsum</string>
+    <string name="properties_match">Matcher %1$s</string>
+    <string name="properties_no_match">Matcher ikke</string>
+    <string name="properties_copy">Kopiér %1$s</string>
+    <string name="properties_perm_owner">Ejer</string>
+    <string name="properties_perm_group">Gruppe</string>
+    <string name="properties_perm_others">Andre</string>
+    <string name="properties_perm_read">Læse</string>
+    <string name="properties_perm_write">Skrive</string>
+    <string name="properties_perm_execute">Udføre</string>
+</resources>

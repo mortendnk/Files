@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="properties_title">Eigenschaften</string>
+    <string name="properties_back">Zurück</string>
+    <string name="properties_name">Name</string>
+    <string name="properties_location">Ort</string>
+    <string name="properties_type">Typ</string>
+    <string name="properties_type_link">Symbolische Verknüpfung</string>
+    <string name="properties_type_folder">Ordner</string>
+    <string name="properties_link_target">Verknüpfungsziel</string>
+    <string name="properties_size">Größe</string>
+    <string name="properties_contents">Inhalt</string>
+    <string name="properties_contents_value">%1$d Dateien, %2$d Ordner, %3$s</string>
+    <string name="properties_unreadable">%1$d Ordner konnten nicht gelesen werden</string>
+    <string name="properties_modified">Geändert</string>
+    <string name="properties_created">Erstellt</string>
+    <string name="properties_accessed">Zuletzt geöffnet</string>
+    <string name="properties_owner">Eigentümer : Gruppe</string>
+    <string name="properties_mode">Berechtigungen</string>
+    <string name="properties_checksums">Prüfsummen</string>
+    <string name="properties_compute">Berechnen</string>
+    <string name="properties_compare">Mit einer Prüfsumme vergleichen</string>
+    <string name="properties_match">Stimmt mit %1$s überein</string>
+    <string name="properties_no_match">Stimmt nicht überein</string>
+    <string name="properties_copy">%1$s kopieren</string>
+    <string name="properties_perm_owner">Eigentümer</string>
+    <string name="properties_perm_group">Gruppe</string>
+    <string name="properties_perm_others">Andere</string>
+    <string name="properties_perm_read">Lesen</string>
+    <string name="properties_perm_write">Schreiben</string>
+    <string name="properties_perm_execute">Ausführen</string>
+</resources>

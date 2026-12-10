@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import one.mortendnk.files.core.data.connections.AccessResolver
+import one.mortendnk.files.core.data.connections.ConnectionRepository
 import one.mortendnk.files.core.data.bookmarks.BookmarkRepository
 import one.mortendnk.files.core.data.clipboard.FileClipboard
 import one.mortendnk.files.core.data.files.FileSystemRegistry
@@ -92,7 +93,18 @@ class BrowserViewModel @Inject constructor(
     private val trash: TrashRepository,
     private val sharing: FileSharing,
     private val access: AccessResolver,
+    private val connections: ConnectionRepository,
 ) : ViewModel() {
+
+    /** First breadcrumb and title for the top of each file system: volume, connection or archive name. */
+    private suspend fun rootLabel(path: FsPath): Pair<FsPath?, String?> = when (val fs = path.fs) {
+        FileSystemId.Local -> storage.volumeOf(path).let { it?.root to it?.description }
+        is FileSystemId.Remote -> FsPath(fs, "/") to connections.get(fs.connectionId)?.name
+        is FileSystemId.Archive -> FsPath(fs, "/") to fs.archiveFile.name
+        is FileSystemId.Document -> FsPath(fs, "/") to
+            android.net.Uri.decode(fs.treeUri.substringAfterLast('/')).substringAfterLast(':').substringAfterLast('/').ifEmpty { null }
+        else -> null to null
+    }
 
     private val route = savedStateHandle.toRoute<BrowserRoute>()
     private val initialPath: FsPath = route.path?.let { runCatching { FsPath.parse(it) }.getOrNull() } ?: storage.primaryRoot
@@ -268,8 +280,8 @@ class BrowserViewModel @Inject constructor(
             )
         }
         loadJob = viewModelScope.launch {
-            val volume = if (path.fs == FileSystemId.Local) storage.volumeOf(path) else null
-            _state.update { it.copy(volumeRoot = volume?.root, volumeLabel = volume?.description) }
+            val (rootOfFs, label) = rootLabel(path)
+            _state.update { it.copy(volumeRoot = rootOfFs, volumeLabel = label) }
             try {
                 val fs = registry.get(path.fs)
                 rawEntries = fs.list(path.path)

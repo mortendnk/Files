@@ -90,6 +90,8 @@ import one.mortendnk.files.feature.browser.browserScreen
 import one.mortendnk.files.feature.settings.LicensesRoute
 import one.mortendnk.files.feature.settings.SettingsRoute
 import one.mortendnk.files.feature.settings.settingsScreens
+import one.mortendnk.files.feature.properties.PropertiesRoute
+import one.mortendnk.files.feature.properties.propertiesScreen
 import one.mortendnk.files.feature.connections.ConnectionEditRoute
 import one.mortendnk.files.feature.connections.ConnectionsRoute
 import one.mortendnk.files.feature.connections.connectionScreens
@@ -199,7 +201,7 @@ private fun AppShell(viewModel: MainViewModel, requestedPath: MutableState<FsPat
             browserScreen(
                 onOpenDrawer = { scope.launch { drawerState.open() } },
                 onOpenFile = { path -> openExternally(navController, path) },
-                onOpenProperties = { },
+                onOpenProperties = { path -> navController.navigate(PropertiesRoute(path.serialize())) },
                 showDrawerButton = { !expanded },
             )
             connectionScreens(
@@ -209,6 +211,7 @@ private fun AppShell(viewModel: MainViewModel, requestedPath: MutableState<FsPat
                 onOpen = { path -> navController.openFolder(path) },
                 onBack = { navController.popBackStack() },
             )
+            propertiesScreen(onBack = { navController.popBackStack() })
             trashScreen(onOpenDrawer = { scope.launch { drawerState.open() } }, showDrawerButton = { !expanded })
             settingsScreens(
                 onOpenDrawer = { scope.launch { drawerState.open() } },
