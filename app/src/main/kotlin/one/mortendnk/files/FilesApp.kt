@@ -90,6 +90,9 @@ import one.mortendnk.files.feature.browser.browserScreen
 import one.mortendnk.files.feature.settings.LicensesRoute
 import one.mortendnk.files.feature.settings.SettingsRoute
 import one.mortendnk.files.feature.settings.settingsScreens
+import one.mortendnk.files.feature.connections.ConnectionEditRoute
+import one.mortendnk.files.feature.connections.ConnectionsRoute
+import one.mortendnk.files.feature.connections.connectionScreens
 import one.mortendnk.files.feature.trash.TrashRoute
 import one.mortendnk.files.feature.trash.trashScreen
 
@@ -186,7 +189,8 @@ private fun AppShell(viewModel: MainViewModel, requestedPath: MutableState<FsPat
             is AppDestination.Folder -> navController.openFolder(dest.path)
             AppDestination.Trash -> navController.openTopLevel(TrashRoute)
             AppDestination.Settings -> navController.openTopLevel(SettingsRoute)
-            AppDestination.Cleanup, AppDestination.Connections -> navController.openTopLevel(dest.route())
+            AppDestination.Connections -> navController.openTopLevel(ConnectionsRoute)
+            AppDestination.Cleanup -> navController.openTopLevel(dest.route())
         }
     }
     val drawer: @Composable () -> Unit = { DrawerContent(viewModel, navigate) }
@@ -197,6 +201,13 @@ private fun AppShell(viewModel: MainViewModel, requestedPath: MutableState<FsPat
                 onOpenFile = { path -> openExternally(navController, path) },
                 onOpenProperties = { },
                 showDrawerButton = { !expanded },
+            )
+            connectionScreens(
+                onOpenDrawer = { scope.launch { drawerState.open() } },
+                showDrawerButton = { !expanded },
+                onEdit = { id -> navController.navigate(ConnectionEditRoute(id)) },
+                onOpen = { path -> navController.openFolder(path) },
+                onBack = { navController.popBackStack() },
             )
             trashScreen(onOpenDrawer = { scope.launch { drawerState.open() } }, showDrawerButton = { !expanded })
             settingsScreens(
@@ -252,6 +263,7 @@ private fun NavHostController.openFolder(path: FsPath) {
 private fun DrawerContent(viewModel: MainViewModel, navigate: (AppDestination) -> Unit) {
     val volumes by viewModel.volumes.collectAsStateWithLifecycle()
     val bookmarks by viewModel.bookmarks.collectAsStateWithLifecycle()
+    val connections by viewModel.connections.collectAsStateWithLifecycle()
     Column(Modifier.verticalScroll(rememberScrollState()).padding(vertical = Spacing.m)) {
         Text(
             stringResource(R.string.app_name),
@@ -300,6 +312,13 @@ private fun DrawerContent(viewModel: MainViewModel, navigate: (AppDestination) -
             DrawerSection(stringResource(R.string.drawer_bookmarks))
             bookmarks.forEach { b ->
                 DrawerLink(Icons.Outlined.Bookmark, b.name) { navigate(AppDestination.Folder(b.path)) }
+            }
+        }
+        if (connections.isNotEmpty()) {
+            HorizontalDivider(Modifier.padding(vertical = Spacing.s, horizontal = 28.dp))
+            DrawerSection(stringResource(R.string.drawer_connections))
+            connections.forEach { c ->
+                DrawerLink(Icons.Outlined.Cloud, c.name) { navigate(AppDestination.Folder(c.startPath)) }
             }
         }
         HorizontalDivider(Modifier.padding(vertical = Spacing.s, horizontal = 28.dp))

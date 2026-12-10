@@ -213,7 +213,13 @@ fun BrowserScreen(
                     icon = Icons.Outlined.ErrorOutline,
                     title = stringResource(R.string.browser_cannot_open),
                     message = listing.error.userMessage(context),
-                    action = { TextButton(onClick = viewModel::refresh) { Text(stringResource(R.string.browser_retry)) } },
+                    action = {
+                        if (viewModel.canResolve(listing.error)) {
+                            AccessProblemAction(listing.error, viewModel)
+                        } else {
+                            TextButton(onClick = viewModel::refresh) { Text(stringResource(R.string.browser_retry)) }
+                        }
+                    },
                 )
                 ListingState.Loading -> Unit
                 is ListingState.Loaded -> {

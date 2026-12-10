@@ -17,6 +17,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import one.mortendnk.files.core.data.bookmarks.Bookmark
 import one.mortendnk.files.core.data.bookmarks.BookmarkRepository
+import one.mortendnk.files.core.data.connections.Connection
+import one.mortendnk.files.core.data.connections.ConnectionRepository
 import one.mortendnk.files.core.data.settings.AppSettings
 import one.mortendnk.files.core.data.settings.SettingsRepository
 import one.mortendnk.files.core.data.settings.ThemePreference
@@ -32,6 +34,7 @@ import javax.inject.Inject
 class MainViewModel @Inject constructor(
     settingsRepository: SettingsRepository,
     bookmarkRepository: BookmarkRepository,
+    connectionRepository: ConnectionRepository,
     private val storage: StorageRepository,
 ) : ViewModel() {
 
@@ -52,6 +55,9 @@ class MainViewModel @Inject constructor(
 
     val bookmarks: StateFlow<List<Bookmark>> =
         bookmarkRepository.bookmarks.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    val connections: StateFlow<List<Connection>> =
+        connectionRepository.observe().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     private val _volumes = MutableStateFlow<List<Volume>>(emptyList())
     val volumes: StateFlow<List<Volume>> = _volumes.asStateFlow()

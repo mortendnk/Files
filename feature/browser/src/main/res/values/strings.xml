@@ -124,4 +124,23 @@
         <item quantity="one">%1$d item (%2$s) will be deleted permanently. This cannot be undone.</item>
         <item quantity="other">%1$d items (%2$s) will be deleted permanently. This cannot be undone.</item>
     </plurals>
+    <string name="access_review">Review</string>
+    <string name="access_enter_password">Enter password</string>
+    <string name="access_unknown_title">Unknown server identity</string>
+    <string name="access_unknown_message">This server is not known yet. Compare the fingerprint with the one shown on the server (or by its administrator) before trusting it.</string>
+    <string name="access_changed_title">Server identity changed</string>
+    <string name="access_changed_message">The server presents a different key or certificate than before. This can mean someone is intercepting the connection. Only continue if you know the server was reinstalled or its certificate renewed.</string>
+    <string name="access_host">Server</string>
+    <string name="access_key_type">Key type</string>
+    <string name="access_fingerprint">Fingerprint (SHA-256)</string>
+    <string name="access_fingerprint_new">New fingerprint (SHA-256)</string>
+    <string name="access_fingerprint_old">Previously trusted fingerprint</string>
+    <string name="access_subject">Issued to</string>
+    <string name="access_issuer">Issued by</string>
+    <string name="access_valid_until">Valid until</string>
+    <string name="access_trust">Trust</string>
+    <string name="access_trust_anyway">Trust new identity</string>
+    <string name="access_archive_password">Archive password</string>
+    <string name="access_password">Password</string>
+    <string name="access_wrong_password">Wrong password</string>
 </resources>

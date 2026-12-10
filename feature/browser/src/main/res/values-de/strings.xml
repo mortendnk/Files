@@ -124,4 +124,23 @@
         <item quantity="one">%1$d Element (%2$s) wird endgültig gelöscht. Das kann nicht rückgängig gemacht werden.</item>
         <item quantity="other">%1$d Elemente (%2$s) werden endgültig gelöscht. Das kann nicht rückgängig gemacht werden.</item>
     </plurals>
+    <string name="access_review">Prüfen</string>
+    <string name="access_enter_password">Passwort eingeben</string>
+    <string name="access_unknown_title">Unbekannte Serveridentität</string>
+    <string name="access_unknown_message">Dieser Server ist noch nicht bekannt. Vergleiche den Fingerabdruck mit dem auf dem Server (oder bei der Administration) angezeigten, bevor du ihm vertraust.</string>
+    <string name="access_changed_title">Serveridentität hat sich geändert</string>
+    <string name="access_changed_message">Der Server zeigt einen anderen Schlüssel oder ein anderes Zertifikat als zuvor. Das kann bedeuten, dass jemand die Verbindung abfängt. Fahre nur fort, wenn du weißt, dass der Server neu installiert oder sein Zertifikat erneuert wurde.</string>
+    <string name="access_host">Server</string>
+    <string name="access_key_type">Schlüsseltyp</string>
+    <string name="access_fingerprint">Fingerabdruck (SHA-256)</string>
+    <string name="access_fingerprint_new">Neuer Fingerabdruck (SHA-256)</string>
+    <string name="access_fingerprint_old">Bisher vertrauter Fingerabdruck</string>
+    <string name="access_subject">Ausgestellt für</string>
+    <string name="access_issuer">Ausgestellt von</string>
+    <string name="access_valid_until">Gültig bis</string>
+    <string name="access_trust">Vertrauen</string>
+    <string name="access_trust_anyway">Neuer Identität vertrauen</string>
+    <string name="access_archive_password">Archivpasswort</string>
+    <string name="access_password">Passwort</string>
+    <string name="access_wrong_password">Falsches Passwort</string>
 </resources>

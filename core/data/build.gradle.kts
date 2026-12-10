@@ -13,7 +13,7 @@ dependencies {
     api(project(":core:common"))
     api(project(":core:filesystem"))
     implementation(project(":core:database"))
-    implementation(project(":core:security"))
+    api(project(":core:security"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.kotlinx.serialization.json)

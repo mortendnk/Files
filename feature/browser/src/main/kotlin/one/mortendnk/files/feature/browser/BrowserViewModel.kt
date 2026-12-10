@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import one.mortendnk.files.core.data.connections.AccessResolver
 import one.mortendnk.files.core.data.bookmarks.BookmarkRepository
 import one.mortendnk.files.core.data.clipboard.FileClipboard
 import one.mortendnk.files.core.data.files.FileSystemRegistry
@@ -90,6 +91,7 @@ class BrowserViewModel @Inject constructor(
     private val storage: StorageRepository,
     private val trash: TrashRepository,
     private val sharing: FileSharing,
+    private val access: AccessResolver,
 ) : ViewModel() {
 
     private val route = savedStateHandle.toRoute<BrowserRoute>()
@@ -230,6 +232,25 @@ class BrowserViewModel @Inject constructor(
     }
 
     fun refresh() = load(showLoading = false)
+
+    fun canResolve(error: FsException) = access.isResolvable(error)
+
+    /** The user reviewed the fingerprint and chose to trust it. */
+    fun trustAndRetry(error: FsException) {
+        val fs = _state.value.path.fs
+        viewModelScope.launch {
+            access.trust(fs, error)
+            load()
+        }
+    }
+
+    fun submitArchivePassword(password: String) {
+        val fs = _state.value.path.fs
+        viewModelScope.launch {
+            access.archivePassword(fs, password)
+            load()
+        }
+    }
 
     private fun load(showLoading: Boolean = true) {
         val path = _state.value.path

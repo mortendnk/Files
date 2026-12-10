@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connections_title">Netværk</string>
+    <string name="connections_open_menu">Åbn menu</string>
+    <string name="connections_add">Tilføj forbindelse</string>
+    <string name="connections_add_folder">Tilføj mappe fra anden app</string>
+    <string name="connections_empty">Ingen forbindelser endnu</string>
+    <string name="connections_empty_message">Tilføj en SMB-, SFTP-, FTP- eller WebDAV-server for at gennemse den som lokalt lager.</string>
+    <string name="connections_delete_title">Fjern “%1$s”?</string>
+    <string name="connections_delete_message">Den gemte adgangskode og den godkendte serveridentitet fjernes. Filer på serveren berøres ikke.</string>
+    <string name="connections_delete">Fjern</string>
+    <string name="connections_edit">Rediger</string>
+    <string name="connections_more">Flere muligheder</string>
+    <string name="connections_back">Tilbage</string>
+    <string name="connections_save">Gem</string>
+    <string name="connections_protocol">Protokol</string>
+    <string name="connections_plaintext_warning">Data og adgangskode sendes ukrypteret. Brug kun på netværk, du stoler på.</string>
+    <string name="connections_host">Server</string>
+    <string name="connections_port">Port</string>
+    <string name="connections_name">Visningsnavn</string>
+    <string name="connections_auth_password">Adgangskode</string>
+    <string name="connections_auth_key">Nøgle</string>
+    <string name="connections_auth_guest">Gæst</string>
+    <string name="connections_auth_anonymous">Anonym</string>
+    <string name="connections_username">Brugernavn</string>
+    <string name="connections_password">Adgangskode</string>
+    <string name="connections_secret_kept">Lad stå tomt for at beholde den gemte</string>
+    <string name="connections_pick_key">Vælg privat nøglefil</string>
+    <string name="connections_key_loaded">Privat nøgle indlæst</string>
+    <string name="connections_passphrase">Nøglens adgangssætning (valgfri)</string>
+    <string name="connections_domain">Domæne (valgfrit)</string>
+    <string name="connections_path">Startmappe</string>
+    <string name="connections_path_smb">Share og mappe, f.eks. /share/mappe</string>
+    <string name="connections_path_webdav">Basissti, f.eks. /remote.php/dav/files/bruger</string>
+    <string name="connections_smb_encrypt">Kræv kryptering (SMB 3)</string>
+    <string name="connections_smb_unsigned">Tillad usignerede forbindelser</string>
+    <string name="connections_smb_unsigned_summary">Kun til ældre enheder, der ikke kan signere</string>
+    <string name="connections_smb_unsigned_warning">Uden signering kan nogen på netværket ændre data undervejs.</string>
+    <string name="connections_ftp_passive">Passiv tilstand</string>
+    <string name="connections_encoding">Kodning af filnavne</string>
+    <string name="connections_basic_http">Tillad Basic-godkendelse over HTTP</string>
+    <string name="connections_basic_http_summary">Sender adgangskoden læsbart til alle på netværket</string>
+</resources>

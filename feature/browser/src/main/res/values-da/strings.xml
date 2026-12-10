@@ -124,4 +124,23 @@
         <item quantity="one">%1$d element (%2$s) slettes permanent. Det kan ikke fortrydes.</item>
         <item quantity="other">%1$d elementer (%2$s) slettes permanent. Det kan ikke fortrydes.</item>
     </plurals>
+    <string name="access_review">Gennemse</string>
+    <string name="access_enter_password">Indtast adgangskode</string>
+    <string name="access_unknown_title">Ukendt serveridentitet</string>
+    <string name="access_unknown_message">Denne server er endnu ikke kendt. Sammenlign fingeraftrykket med det, der vises på serveren (eller af administratoren), før du stoler på den.</string>
+    <string name="access_changed_title">Serverens identitet er ændret</string>
+    <string name="access_changed_message">Serveren viser en anden nøgle eller et andet certifikat end før. Det kan betyde, at nogen opsnapper forbindelsen. Fortsæt kun, hvis du ved, at serveren er geninstalleret eller certifikatet fornyet.</string>
+    <string name="access_host">Server</string>
+    <string name="access_key_type">Nøgletype</string>
+    <string name="access_fingerprint">Fingeraftryk (SHA-256)</string>
+    <string name="access_fingerprint_new">Nyt fingeraftryk (SHA-256)</string>
+    <string name="access_fingerprint_old">Tidligere godkendt fingeraftryk</string>
+    <string name="access_subject">Udstedt til</string>
+    <string name="access_issuer">Udstedt af</string>
+    <string name="access_valid_until">Gyldigt til</string>
+    <string name="access_trust">Stol på</string>
+    <string name="access_trust_anyway">Stol på ny identitet</string>
+    <string name="access_archive_password">Arkivadgangskode</string>
+    <string name="access_password">Adgangskode</string>
+    <string name="access_wrong_password">Forkert adgangskode</string>
 </resources>

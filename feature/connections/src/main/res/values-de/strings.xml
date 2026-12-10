@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connections_title">Netzwerk</string>
+    <string name="connections_open_menu">Menü öffnen</string>
+    <string name="connections_add">Verbindung hinzufügen</string>
+    <string name="connections_add_folder">Ordner aus anderer App hinzufügen</string>
+    <string name="connections_empty">Noch keine Verbindungen</string>
+    <string name="connections_empty_message">Füge einen SMB-, SFTP-, FTP- oder WebDAV-Server hinzu, um ihn wie lokalen Speicher zu durchsuchen.</string>
+    <string name="connections_delete_title">„%1$s“ entfernen?</string>
+    <string name="connections_delete_message">Das gespeicherte Passwort und die vertraute Serveridentität werden entfernt. Dateien auf dem Server bleiben unberührt.</string>
+    <string name="connections_delete">Entfernen</string>
+    <string name="connections_edit">Bearbeiten</string>
+    <string name="connections_more">Weitere Optionen</string>
+    <string name="connections_back">Zurück</string>
+    <string name="connections_save">Speichern</string>
+    <string name="connections_protocol">Protokoll</string>
+    <string name="connections_plaintext_warning">Daten und Passwort werden unverschlüsselt übertragen. Nur in vertrauenswürdigen Netzen verwenden.</string>
+    <string name="connections_host">Server</string>
+    <string name="connections_port">Port</string>
+    <string name="connections_name">Anzeigename</string>
+    <string name="connections_auth_password">Passwort</string>
+    <string name="connections_auth_key">Schlüssel</string>
+    <string name="connections_auth_guest">Gast</string>
+    <string name="connections_auth_anonymous">Anonym</string>
+    <string name="connections_username">Benutzername</string>
+    <string name="connections_password">Passwort</string>
+    <string name="connections_secret_kept">Leer lassen, um das gespeicherte zu behalten</string>
+    <string name="connections_pick_key">Private Schlüsseldatei wählen</string>
+    <string name="connections_key_loaded">Privater Schlüssel geladen</string>
+    <string name="connections_passphrase">Schlüssel-Passphrase (optional)</string>
+    <string name="connections_domain">Domäne (optional)</string>
+    <string name="connections_path">Startordner</string>
+    <string name="connections_path_smb">Freigabe und Ordner, z. B. /freigabe/ordner</string>
+    <string name="connections_path_webdav">Basispfad, z. B. /remote.php/dav/files/benutzer</string>
+    <string name="connections_smb_encrypt">Verschlüsselung erzwingen (SMB 3)</string>
+    <string name="connections_smb_unsigned">Unsignierte Verbindungen erlauben</string>
+    <string name="connections_smb_unsigned_summary">Nur für alte Geräte, die keine Signierung können</string>
+    <string name="connections_smb_unsigned_warning">Ohne Signierung kann jemand im Netzwerk Daten unterwegs verändern.</string>
+    <string name="connections_ftp_passive">Passiver Modus</string>
+    <string name="connections_encoding">Kodierung der Dateinamen</string>
+    <string name="connections_basic_http">Basic-Anmeldung über HTTP erlauben</string>
+    <string name="connections_basic_http_summary">Sendet das Passwort für alle im Netzwerk lesbar</string>
+</resources>
