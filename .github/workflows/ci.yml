@@ -71,6 +71,11 @@ jobs:
         env:
           FILES_TEST_SERVERS: "1"
         run: ./gradlew :core:filesystem:testDebugUnitTest
+      - name: Server killed during a transfer (stops containers, so it runs last)
+        env:
+          FILES_TEST_SERVERS: "1"
+          FILES_TEST_DISRUPT: "1"
+        run: ./gradlew :core:filesystem:testDebugUnitTest --tests '*ServerGoneTest'
       - name: Server logs
         if: failure()
         run: |

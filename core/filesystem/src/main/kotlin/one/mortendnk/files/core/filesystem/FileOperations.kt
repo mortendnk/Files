@@ -9,6 +9,7 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
 import kotlin.random.Random
@@ -200,6 +201,9 @@ class FileOperations(private val resolver: FileSystemResolver) {
                 break // Nothing else will fit either.
             } catch (e: FsException) {
                 ctx.failures += source to e
+            } catch (e: IOException) {
+                // A provider let a raw I/O error through: still a failed item, never a crashed operation.
+                ctx.failures += source to FsException.Generic(e.message ?: e.javaClass.simpleName, e)
             }
         }
         return OperationResult(ctx.succeeded, ctx.skipped, ctx.failures, ctx.created)

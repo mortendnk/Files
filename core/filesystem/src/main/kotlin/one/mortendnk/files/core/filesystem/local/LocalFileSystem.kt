@@ -104,7 +104,14 @@ class LocalFileSystem(
         val channel = Files.newByteChannel(file, StandardOpenOption.READ)
         try {
             if (offset > 0) channel.position(offset)
-            Channels.newInputStream(channel)
+            val input = Channels.newInputStream(channel)
+            // Errors while reading (I/O error, removed card) arrive as FsException like everything else.
+            object : java.io.FilterInputStream(input) {
+                override fun read(): Int = mapped { input.read() }
+                override fun read(b: ByteArray, off: Int, len: Int): Int = mapped { input.read(b, off, len) }
+                override fun skip(n: Long): Long = mapped { input.skip(n) }
+                private inline fun <T> mapped(block: () -> T): T = try { block() } catch (e: IOException) { throw mapException(e, path) }
+            }
         } catch (e: Throwable) {
             channel.close()
             throw e
@@ -122,7 +129,11 @@ class LocalFileSystem(
         val out = Files.newOutputStream(file, *options)
         object : java.io.FilterOutputStream(out) {
             private var closed = false
-            override fun write(b: ByteArray, off: Int, len: Int) = out.write(b, off, len)
+            // A full volume (ENOSPC) or I/O error while writing becomes FsException.NoSpace etc.
+            override fun write(b: ByteArray, off: Int, len: Int) = mapped { out.write(b, off, len) }
+            override fun write(b: Int) = mapped { out.write(b) }
+            override fun flush() = mapped { out.flush() }
+            private inline fun mapped(block: () -> Unit) = try { block() } catch (e: IOException) { throw mapException(e, path) }
             override fun close() {
                 if (closed) return
                 closed = true
