@@ -61,6 +61,19 @@ android {
             signingConfig = signingConfigs.findByName("release")
             vcsInfo.include = false
         }
+        // Release-like build for :baselineprofile (profile generation and start-up benchmarks):
+        // not minified, so the captured rules carry real class names (R8 rewrites them for release),
+        // profileable by the shell, signed with the debug key. Never distributed.
+        create("benchmark") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".benchmark"
+            isMinifyEnabled = false
+            isShrinkResources = false
+            isDebuggable = false
+            isProfileable = true
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += "release"
+        }
     }
 
     buildFeatures {

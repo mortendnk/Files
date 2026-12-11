@@ -61,6 +61,8 @@ class SmbFileSystem(
     override val id: FileSystemId,
     private val config: RemoteConfig,
 ) : FileSystem {
+    // Loaded only when a connection is used, not on every app start (see CryptoProviders).
+    init { one.mortendnk.files.core.filesystem.remote.CryptoProviders.install() }
 
     override val capabilities = Capabilities(nativeCopy = true, atomicReplace = true)
 

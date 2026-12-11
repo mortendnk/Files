@@ -12,6 +12,8 @@ object CryptoProviders {
     /**
      * Android ships a stripped provider named "BC" that lacks algorithms sshj needs (ed25519,
      * curve25519, some ciphers). Replace it with the full BouncyCastle once per process.
+     * Called by the SFTP and SMB providers when they are created, so app start-up does not pay
+     * for loading BouncyCastle.
      */
     @Synchronized
     fun install() {

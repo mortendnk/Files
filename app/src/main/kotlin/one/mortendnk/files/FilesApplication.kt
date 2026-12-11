@@ -24,11 +24,6 @@ class FilesApplication : Application(), SingletonImageLoader.Factory {
 
     @Inject lateinit var registry: FileSystemRegistry
 
-    override fun onCreate() {
-        super.onCreate()
-        one.mortendnk.files.core.filesystem.remote.CryptoProviders.install()
-    }
-
     override fun newImageLoader(context: PlatformContext): ImageLoader =
         ImageLoader.Builder(context)
             .components {

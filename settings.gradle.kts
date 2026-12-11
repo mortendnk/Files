@@ -23,6 +23,7 @@ dependencyResolutionManagement {
 rootProject.name = "files"
 
 include(":app")
+include(":baselineprofile")
 include(":core:common")
 include(":core:designsystem")
 include(":core:filesystem")

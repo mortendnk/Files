@@ -67,6 +67,8 @@ class SftpFileSystem(
     private val config: RemoteConfig,
     private val trust: TrustSnapshot,
 ) : FileSystem {
+    // Loaded only when a connection is used, not on every app start (see CryptoProviders).
+    init { one.mortendnk.files.core.filesystem.remote.CryptoProviders.install() }
 
     override val capabilities = Capabilities(
         posixPermissions = true,
