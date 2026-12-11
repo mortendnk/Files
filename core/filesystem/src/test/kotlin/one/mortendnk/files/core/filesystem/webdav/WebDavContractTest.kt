@@ -10,7 +10,9 @@ import kotlinx.coroutines.runBlocking
 import one.mortendnk.files.core.filesystem.FileSystem
 import one.mortendnk.files.core.filesystem.FileSystemId
 import one.mortendnk.files.core.filesystem.FsException
+import one.mortendnk.files.core.filesystem.WriteMode
 import one.mortendnk.files.core.filesystem.remote.Credentials
+import one.mortendnk.files.core.filesystem.remote.CuttingProxy
 import one.mortendnk.files.core.filesystem.remote.Protocol
 import one.mortendnk.files.core.filesystem.remote.RemoteConfig
 import one.mortendnk.files.core.filesystem.remote.TestCertificates
@@ -18,6 +20,8 @@ import one.mortendnk.files.core.filesystem.remote.TrustSnapshot
 import one.mortendnk.files.core.security.Fingerprints
 import one.mortendnk.files.core.testing.FileSystemContractTest
 import org.junit.Test
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 
 open class WebDavContractTest : FileSystemContractTest() {
 
@@ -56,6 +60,31 @@ open class WebDavContractTest : FileSystemContractTest() {
     fun wrongPasswordFailsAuthentication() = test {
         val other = WebDavFileSystem(FileSystemId.Remote(2), config("wrong"), trust())
         assertThrows<FsException.AuthenticationFailed> { runBlocking { other.list("/") } }
+    }
+
+    /** Regression: a writer blocked on the full upload pipe waited forever once the request had died. */
+    @Test
+    fun uploadFailsWhenTheConnectionDropsMidBody() = test {
+        CuttingProxy(dav.server.port).use { proxy ->
+            val through = WebDavFileSystem(FileSystemId.Remote(3), config().copy(port = proxy.port), trust())
+            proxy.cutAfter(1024 * 1024)
+            val upload = Executors.newSingleThreadExecutor()
+            try {
+                val outcome = upload.submit<Throwable?> {
+                    runCatching {
+                        runBlocking { through.openWrite(dir.child("dropped.bin").path, WriteMode.CREATE_NEW) }.use { out ->
+                            val chunk = ByteArray(64 * 1024)
+                            repeat(256) { out.write(chunk) } // 16 MiB, far more than the pipe holds
+                        }
+                    }.exceptionOrNull()
+                }.get(60, TimeUnit.SECONDS) // a hang fails here with TimeoutException
+                assertThat(outcome).isInstanceOf(FsException::class.java)
+            } finally {
+                upload.shutdownNow()
+                through.close()
+            }
+        }
+        assertThat(fs.list(dir.path).map { it.name }).doesNotContain("dropped.bin")
     }
 
     @Test

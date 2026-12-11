@@ -325,16 +325,28 @@ class WebDavFileSystem(
         }.build()
         val result = CompletableFuture<Response>()
         val call = client.newCall(request)
+        // Once the request has ended nobody reads the pipe any more: cancel it, or a writer blocked
+        // on a full pipe would wait forever (server gone mid-upload).
         call.enqueue(object : Callback {
-            override fun onFailure(call: Call, e: IOException) { result.completeExceptionally(e) }
-            override fun onResponse(call: Call, response: Response) { result.complete(response) }
+            override fun onFailure(call: Call, e: IOException) { result.completeExceptionally(e); pipe.cancel() }
+            override fun onResponse(call: Call, response: Response) { result.complete(response); pipe.cancel() }
         })
         val sink = pipe.sink.buffer()
         return object : OutputStream() {
             private var closed = false
-            override fun write(b: Int) = io { failIfDone(); sink.writeByte(b); Unit }
-            override fun write(b: ByteArray, off: Int, len: Int) = io { failIfDone(); sink.write(b, off, len); Unit }
-            override fun flush() = io { sink.flush() }
+            override fun write(b: Int) = io { failIfDone(); reportingEnd { sink.writeByte(b) }; Unit }
+            override fun write(b: ByteArray, off: Int, len: Int) = io { failIfDone(); reportingEnd { sink.write(b, off, len) }; Unit }
+            override fun flush() = io { reportingEnd { sink.flush() } }
+
+            /** A write that fails because the request ended reports why the request ended. */
+            private inline fun reportingEnd(block: () -> Unit) {
+                try {
+                    block()
+                } catch (e: IOException) {
+                    if (result.isDone) finish()
+                    throw e
+                }
+            }
 
             /** The server may answer early (e.g. 401/507) while we still write. */
             private fun failIfDone() {
@@ -355,7 +367,7 @@ class WebDavFileSystem(
                 if (closed) return
                 closed = true
                 try {
-                    io { sink.close() }
+                    io { reportingEnd { sink.close() } }
                     finish()
                 } catch (e: Throwable) {
                     call.cancel()
