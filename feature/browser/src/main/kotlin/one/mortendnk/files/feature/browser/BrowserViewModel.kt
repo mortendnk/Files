@@ -8,11 +8,14 @@ package one.mortendnk.files.feature.browser
 import android.content.Intent
 import android.content.IntentSender
 import android.net.Uri
+import android.os.Build
+import android.os.Trace
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.currentCoroutineContext
@@ -23,10 +26,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import one.mortendnk.files.core.data.connections.AccessResolver
-import one.mortendnk.files.core.data.connections.ConnectionRepository
+import kotlinx.coroutines.withContext
 import one.mortendnk.files.core.data.bookmarks.BookmarkRepository
 import one.mortendnk.files.core.data.clipboard.FileClipboard
+import one.mortendnk.files.core.data.connections.AccessResolver
+import one.mortendnk.files.core.data.connections.ConnectionRepository
 import one.mortendnk.files.core.data.files.FileSystemRegistry
 import one.mortendnk.files.core.data.jobs.FileJobManager
 import one.mortendnk.files.core.data.jobs.JobKind
@@ -49,6 +53,8 @@ import one.mortendnk.files.core.filesystem.FsException
 import one.mortendnk.files.core.filesystem.FsPath
 import one.mortendnk.files.core.filesystem.PathSafety
 import javax.inject.Inject
+
+private const val TRACE_LIST = "Browser.list"
 
 sealed interface BrowserDialog {
     data object CreateFolder : BrowserDialog
@@ -282,30 +288,44 @@ class BrowserViewModel @Inject constructor(
         loadJob = viewModelScope.launch {
             val (rootOfFs, label) = rootLabel(path)
             _state.update { it.copy(volumeRoot = rootOfFs, volumeLabel = label) }
+            // "Browser.list": listing until the sorted entries are published (start-up and
+            // large-folder benchmarks in :baselineprofile measure this section).
+            val cookie = traceCookie++
+            if (Build.VERSION.SDK_INT >= 29) Trace.beginAsyncSection(TRACE_LIST, cookie)
             try {
                 val fs = registry.get(path.fs)
                 rawEntries = fs.list(path.path)
-                publishEntries()
+                publishEntries().join()
             } catch (e: FsException) {
                 rawEntries = emptyList()
                 _state.update { it.copy(listing = ListingState.Error(e)) }
+            } finally {
+                if (Build.VERSION.SDK_INT >= 29) Trace.endAsyncSection(TRACE_LIST, cookie)
             }
         }
     }
 
-    private fun publishEntries() {
-        val s = _state.value
-        if (s.listing is ListingState.Error && rawEntries.isEmpty()) return
-        val visible = EntrySorting.sort(
-            EntrySorting.filterHidden(rawEntries, settings.showHidden),
-            settings.sortBy, settings.sortDescending, settings.foldersFirst,
-        )
-        _state.update { st ->
-            st.copy(
-                listing = ListingState.Loaded(visible),
-                selection = st.selection.filterTo(HashSet()) { sel -> visible.any { it.path == sel } },
-            )
-        }
+    private var publishJob: Job? = null
+    private var traceCookie = 0
+
+    /** Filters and sorts off the main thread: a folder can hold tens of thousands of entries. */
+    private fun publishEntries(): Job {
+        publishJob?.cancel()
+        val raw = rawEntries
+        val s = settings
+        return viewModelScope.launch {
+            if (_state.value.listing is ListingState.Error && raw.isEmpty()) return@launch
+            val visible = withContext(Dispatchers.Default) {
+                EntrySorting.sort(EntrySorting.filterHidden(raw, s.showHidden), s.sortBy, s.sortDescending, s.foldersFirst)
+            }
+            _state.update { st ->
+                val paths = if (st.selection.isEmpty()) emptySet() else visible.mapTo(HashSet()) { it.path }
+                st.copy(
+                    listing = ListingState.Loaded(visible),
+                    selection = st.selection.filterTo(HashSet()) { it in paths },
+                )
+            }
+        }.also { publishJob = it }
     }
 
     private fun updateTrashAvailability() {

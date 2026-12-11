@@ -585,11 +585,19 @@ internal fun FileEntry.thumbnailModel(): Any? {
     }
 }
 
+/** One formatter per locale instead of one per list row (rows are created constantly while scrolling). */
+private var dateFormat: Pair<java.util.Locale, DateFormat>? = null
+
+private fun formatDate(millis: Long): String {
+    val locale = java.util.Locale.getDefault()
+    val format = dateFormat?.takeIf { it.first == locale }?.second
+        ?: DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, locale).also { dateFormat = locale to it }
+    return format.format(Date(millis))
+}
+
 @Composable
 internal fun FileEntry.details(): String {
-    val date = remember(lastModified) {
-        if (lastModified > 0) DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(lastModified)) else ""
-    }
+    val date = remember(lastModified) { if (lastModified > 0) formatDate(lastModified) else "" }
     return if (isDirectory) date else listOf(ByteFormat.format(size), date).filter { it.isNotEmpty() }.joinToString(" · ")
 }
 

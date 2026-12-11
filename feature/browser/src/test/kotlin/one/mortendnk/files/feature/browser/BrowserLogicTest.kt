@@ -41,6 +41,30 @@ class BrowserLogicTest {
     }
 
     @Test
+    fun precomputedKeysGiveTheSameOrderAsNaturalCompare() {
+        val random = kotlin.random.Random(7)
+        val parts = listOf("a", "B", "ä", "file", "File", "0", "7", "007", "10", "2", " ", "-", "Ö", "z", "é")
+        val names = List(2000) { List(random.nextInt(1, 5)) { parts.random(random) }.joinToString("") }.distinct()
+        val collator = java.text.Collator.getInstance(Locale.GERMAN).apply { strength = java.text.Collator.SECONDARY }
+        val expected = names.sortedWith { a, b -> EntrySorting.naturalCompare(a, b, collator) }
+        val actual = EntrySorting.sort(names.map { file(it) }, SortBy.NAME, false, foldersFirst = false, locale = Locale.GERMAN).map { it.name }
+        assertThat(actual).containsExactlyElementsIn(expected).inOrder()
+    }
+
+    @Test
+    fun tenThousandEntriesSortQuickly() {
+        val entries = List(10_000) { file("IMG_${(it * 7919) % 10_000}.jpg", size = it.toLong()) }
+        EntrySorting.sort(entries, SortBy.NAME, false, true) // warm-up
+        val start = System.nanoTime()
+        val sorted = EntrySorting.sort(entries, SortBy.NAME, false, true)
+        val ms = (System.nanoTime() - start) / 1_000_000
+        assertThat(sorted.first().name).isEqualTo("IMG_0.jpg")
+        assertThat(sorted[10].name).isEqualTo("IMG_10.jpg")
+        // Generous bound for slow CI machines; typically well under 100 ms on the JVM.
+        assertThat(ms).isLessThan(1500)
+    }
+
+    @Test
     fun sortWithoutFoldersFirst() {
         val sorted = EntrySorting.sort(listOf(folder("b"), file("a")), SortBy.NAME, false, foldersFirst = false).map { it.name }
         assertThat(sorted).containsExactly("a", "b").inOrder()

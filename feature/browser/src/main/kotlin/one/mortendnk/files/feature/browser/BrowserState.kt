@@ -91,16 +91,45 @@ object EntrySorting {
         locale: Locale = Locale.getDefault(),
     ): List<FileEntry> {
         val c = collator(locale)
-        val byName = Comparator<FileEntry> { a, b -> naturalCompare(a.name, b.name, c) }
-        val primary: Comparator<FileEntry> = when (by) {
+        // Name keys are computed once per entry: tokenizing and collating inside the comparator
+        // made sorting a 10,000-entry folder take most of a second on a phone.
+        val keyed = entries.map { Keyed(it, NameKey.of(it.name, c)) }
+        val byName = Comparator<Keyed> { a, b -> a.key.compareTo(b.key) }
+        val primary: Comparator<Keyed> = when (by) {
             SortBy.NAME -> byName
-            SortBy.SIZE -> compareBy<FileEntry> { it.size }.then(byName)
-            SortBy.MODIFIED -> compareBy<FileEntry> { it.lastModified }.then(byName)
-            SortBy.TYPE -> compareBy<FileEntry> { FileTypes.extensionOf(it.name) }.then(byName)
+            SortBy.SIZE -> compareBy<Keyed> { it.entry.size }.then(byName)
+            SortBy.MODIFIED -> compareBy<Keyed> { it.entry.lastModified }.then(byName)
+            SortBy.TYPE -> compareBy<Keyed> { FileTypes.extensionOf(it.entry.name) }.then(byName)
         }
         val ordered = if (descending) primary.reversed() else primary
-        val comparator = if (foldersFirst) compareByDescending<FileEntry> { it.isDirectory }.then(ordered) else ordered
-        return entries.sortedWith(comparator)
+        val comparator = if (foldersFirst) compareByDescending<Keyed> { it.entry.isDirectory }.then(ordered) else ordered
+        return keyed.sortedWith(comparator).map { it.entry }
+    }
+
+    private class Keyed(val entry: FileEntry, val key: NameKey)
+
+    /** A precomputed [naturalCompare] key: same order, without re-tokenizing on every comparison. */
+    private class NameKey(
+        private val name: String,
+        private val tokens: List<String>,
+        private val collated: Array<java.text.CollationKey>,
+    ) : Comparable<NameKey> {
+        override fun compareTo(other: NameKey): Int {
+            for (i in 0 until minOf(tokens.size, other.tokens.size)) {
+                val x = tokens[i]
+                val y = other.tokens[i]
+                val r = if (x[0].isDigit() && y[0].isDigit()) compareDigits(x, y) else collated[i].compareTo(other.collated[i])
+                if (r != 0) return r
+            }
+            return (tokens.size - other.tokens.size).takeIf { it != 0 } ?: name.compareTo(other.name)
+        }
+
+        companion object {
+            fun of(name: String, collator: Collator): NameKey {
+                val tokens = tokenize(name)
+                return NameKey(name, tokens, Array(tokens.size) { collator.getCollationKey(tokens[it]) })
+            }
+        }
     }
 
     fun filterHidden(entries: List<FileEntry>, showHidden: Boolean): List<FileEntry> =
@@ -115,17 +144,17 @@ object EntrySorting {
             val y = tb[i]
             val xd = x[0].isDigit()
             val yd = y[0].isDigit()
-            val r = when {
-                xd && yd -> {
-                    val nx = x.trimStart('0')
-                    val ny = y.trimStart('0')
-                    if (nx.length != ny.length) nx.length - ny.length else nx.compareTo(ny).takeIf { it != 0 } ?: (x.length - y.length)
-                }
-                else -> collator.compare(x, y)
-            }
+            val r = if (xd && yd) compareDigits(x, y) else collator.compare(x, y)
             if (r != 0) return r
         }
         return (ta.size - tb.size).takeIf { it != 0 } ?: a.compareTo(b)
+    }
+
+    /** Numeric order for two runs of digits; "007" after "7" when the values are equal. */
+    private fun compareDigits(x: String, y: String): Int {
+        val nx = x.trimStart('0')
+        val ny = y.trimStart('0')
+        return if (nx.length != ny.length) nx.length - ny.length else nx.compareTo(ny).takeIf { it != 0 } ?: (x.length - y.length)
     }
 
     private fun tokenize(s: String): List<String> {
