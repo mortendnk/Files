@@ -44,11 +44,18 @@ jobs:
           SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
         run: ./gradlew assembleRelease
       - name: Verify signature and prepare assets
+        shell: bash
         run: |
+          set -euo pipefail
           VERSION="${GITHUB_REF_NAME#v}"
           APK="files-${VERSION}.apk"
           cp app/build/outputs/apk/release/app-release.apk "$APK"
-          "$ANDROID_HOME"/build-tools/*/apksigner verify --print-certs "$APK" | head -5
+          # Newest build-tools only (a glob over several versions ran one apksigner with the
+          # other's path as argument), and a failed verification stops the release.
+          APKSIGNER="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
+          "$APKSIGNER" verify --print-certs "$APK" > certs.txt
+          grep -E "certificate (DN|SHA-256)" certs.txt
+          if grep -q "CN=Android Debug" certs.txt; then echo "::error::APK is signed with the debug key"; exit 1; fi
           sha256sum "$APK" > "$APK.sha256"
           awk -v v="$VERSION" '$0 ~ "^## \\[" v "\\]" {p=1; next} /^## \[/ {p=0} p' CHANGELOG.md > notes.md
           echo "APK=$APK" >> "$GITHUB_ENV"

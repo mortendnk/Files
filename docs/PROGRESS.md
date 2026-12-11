@@ -14,7 +14,7 @@ criterion: `docs/ACCEPTANCE.md`.
 | 7 Viewers, editor, properties, search, archive UI | done — images, media, PDF, text/editor, tables, office quick view, EPUB, APK, fonts, hex |
 | 8 Clean up | done — overview, large files, duplicates, similar photos, unused apps |
 | 9 Polish | done — design pass, pure black, accessibility checks at 200 % font scale, Baseline Profile, 10,000-file benchmark |
-| 10 Release preparation | done except the signed release (needs the user's keystore, see README "Releasing") |
+| 10 Release preparation | done — signed release v1.0.0 published |
 
 ## Open points
 
@@ -23,5 +23,4 @@ None for 1.0.0. Worth doing later: a manual TalkBack walkthrough and benchmarks 
 
 ## Needs the user
 
-- Create the release keystore and add the four signing secrets (README → Releasing), then push the tag
-  `v1.0.0`.
+Nothing. For later releases: bump nothing by hand, add a CHANGELOG section and push the tag `vX.Y.Z`.
