@@ -106,8 +106,14 @@ class ViewerViewModel @Inject constructor(
                 ViewerKind.FONT -> loadSpecial {
                     val (file, temp) = CacheCopy.fileFor(context, source, "." + source.name.substringAfterLast('.', "ttf"))
                     if (temp) tempFiles += file
-                    // Fails for formats Android cannot load (e.g. WOFF); then the file card is shown.
-                    android.graphics.Typeface.createFromFile(file)
+                    // Fails for formats Android cannot load (e.g. WOFF) and damaged files; then the
+                    // "could not be read" card is shown. createFromFile alone silently falls back to
+                    // the default font, so the file is parsed explicitly first.
+                    if (android.os.Build.VERSION.SDK_INT >= 29) {
+                        android.graphics.fonts.Font.Builder(file).build()
+                    } else {
+                        check(android.graphics.Typeface.createFromFile(file) != android.graphics.Typeface.DEFAULT)
+                    }
                     it.copy(fontFile = file)
                 }
                 else -> Unit

@@ -16,3 +16,11 @@
 *.odp binary
 *.epub binary
 *.apk binary
+*.gif binary
+*.mp4 binary
+*.m4a binary
+*.ogg binary
+*.wav binary
+*.pdf binary
+*.ttf binary
+*.otf binary

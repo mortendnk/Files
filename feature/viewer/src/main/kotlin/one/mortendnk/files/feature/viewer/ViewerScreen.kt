@@ -75,6 +75,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -84,6 +85,8 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.ProgressiveMediaSource
@@ -254,7 +257,22 @@ private fun MediaPlayer(source: ViewerSource, audio: Boolean) {
             playWhenReady = true
         }
     }
-    DisposableEffect(player) { onDispose { player.release() } }
+    // A damaged or unsupported file gives a message instead of a silent black screen. The test tag
+    // tells instrumented tests (not TalkBack) when playback is ready.
+    var failed by remember(player) { mutableStateOf(false) }
+    var ready by remember(player) { mutableStateOf(false) }
+    DisposableEffect(player) {
+        val listener = object : Player.Listener {
+            override fun onPlayerError(error: PlaybackException) { failed = true }
+            override fun onPlaybackStateChanged(state: Int) { if (state == Player.STATE_READY) ready = true }
+        }
+        player.addListener(listener)
+        onDispose { player.removeListener(listener); player.release() }
+    }
+    if (failed) {
+        EmptyState(Icons.Outlined.ErrorOutline, stringResource(R.string.viewer_cannot_decode))
+        return
+    }
     AndroidView(
         factory = { ctx ->
             PlayerView(ctx).apply {
@@ -265,7 +283,7 @@ private fun MediaPlayer(source: ViewerSource, audio: Boolean) {
                 }
             }
         },
-        modifier = Modifier.fillMaxSize().background(Color.Black),
+        modifier = Modifier.fillMaxSize().background(Color.Black).testTag(if (ready) "media-ready" else "media-loading"),
     )
 }
 

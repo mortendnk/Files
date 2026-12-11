@@ -237,5 +237,7 @@ val checkDependencyLicenses by tasks.registering(LicenseReportTask::class) {
 androidComponents {
     onVariants { variant ->
         variant.sources.assets?.addGeneratedSourceDirectory(checkDependencyLicenses, LicenseReportTask::outputDir)
+        // The shared sample files, for the viewer tests on a device (ViewerFixturesTest).
+        variant.androidTest?.sources?.assets?.addStaticSourceDirectory(rootProject.file("core/testing/fixtures").path)
     }
 }
