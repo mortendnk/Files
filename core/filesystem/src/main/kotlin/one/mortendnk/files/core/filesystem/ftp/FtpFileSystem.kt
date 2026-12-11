@@ -257,8 +257,8 @@ class FtpFileSystem(
             private var received = 0L
             private var verified = false
 
-            override fun read(): Int = io { super.read().also { if (it < 0) atEnd() else received++ } }
-            override fun read(b: ByteArray, off: Int, len: Int): Int = io {
+            override fun read(): Int = if (verified) -1 else io { super.read().also { if (it < 0) atEnd() else received++ } }
+            override fun read(b: ByteArray, off: Int, len: Int): Int = if (verified) -1 else io {
                 super.read(b, off, len).also { if (it < 0) atEnd() else received += it }
             }
 
@@ -266,6 +266,9 @@ class FtpFileSystem(
                 if (verified) return
                 verified = true
                 if (received < expected) throw FsException.ConnectionLost(IOException("transfer ended after $received of $expected bytes"))
+                // Close the data connection before waiting for 226: over TLS vsftpd sends it only
+                // after the client has shut the data channel down.
+                super.close()
                 if (!conn.client.completePendingCommand()) fail(conn, path)
             }
 
