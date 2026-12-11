@@ -6,7 +6,7 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-12-10
+## [1.0.0] - 2026-12-11
 
 First release.
 
@@ -27,7 +27,9 @@ First release.
 - Properties with checksums and permissions.
 - Clean up: large files, exact duplicates, similar photos (dHash), unused apps; overview with savings,
   cancellable scans.
-- Light, dark, pure black, Dynamic Color; English, German, Danish.
+- Light, dark, pure black, Dynamic Color; English, German, Danish. Checked with the Accessibility Test
+  Framework at normal and 200 % font size.
+- Baseline Profile for a faster start; large folders (10,000+ files) sorted off the main thread.
 
 
 [Unreleased]: https://github.com/mortendnk/Files/compare/v1.0.0...HEAD

@@ -73,7 +73,7 @@ class RemoteViewerTest {
         checks.waitFor(hasContentDescription("Open navigation"))
         compose.onNodeWithContentDescription("Open navigation").performClick()
         checks.waitFor(hasText("Network"))
-        compose.onNode(hasText("Network") and hasClickAction()).performClick()
+        compose.onNode(hasText("Network") and hasClickAction()).performScrollTo().performClick()
         compose.waitUntilAtLeastOneExists(hasText("Add connection"), 10_000, useUnmergedTree = true)
         compose.onNodeWithText("Add connection", useUnmergedTree = true).performClick()
 

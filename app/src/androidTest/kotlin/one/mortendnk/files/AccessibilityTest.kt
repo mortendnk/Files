@@ -10,6 +10,8 @@ import android.view.KeyEvent
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
@@ -44,7 +46,7 @@ class AccessibilityTest(private val fontScale: Float) {
     }
 
     private val ins = InstrumentationRegistry.getInstrumentation()
-    private val root = File(Environment.getExternalStorageDirectory(), "files-a11y-${System.nanoTime()}")
+    private val root = File(Environment.getExternalStorageDirectory(), "0-a11y-${System.nanoTime()}") // sorts first: visible on small screens
 
     private fun shell(cmd: String) = ins.uiAutomation.executeShellCommand(cmd).close()
 
@@ -87,7 +89,8 @@ class AccessibilityTest(private val fontScale: Float) {
         compose.onNodeWithContentDescription("Open navigation").performClick()
         compose.waitUntilAtLeastOneExists(hasText(label), 10_000)
         check()
-        compose.onNodeWithText(label).performClick()
+        // Small screens and large fonts push items below the fold of the scrollable drawer.
+        compose.onNode(hasText(label) and hasClickAction()).performScrollTo().performClick()
     }
 
     @Test
