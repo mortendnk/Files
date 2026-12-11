@@ -32,6 +32,8 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
+import org.junit.rules.TestName
+import org.junit.rules.Timeout
 import java.io.File
 import java.net.InetSocketAddress
 import java.net.Socket
@@ -51,6 +53,15 @@ abstract class ServerGoneDuringTransferTest {
     @get:Rule
     val tmp = TemporaryFolder()
 
+    /** A hang is the failure this test exists to find: report it with the stuck thread's stack. */
+    @get:Rule
+    val timeout: Timeout = Timeout.builder().withTimeout(5, TimeUnit.MINUTES).withLookingForStuckThread(true).build()
+
+    @get:Rule
+    val name = TestName()
+
+    private fun log(msg: String) = println("[${javaClass.simpleName}.${name.methodName}] $msg")
+
     private val host = System.getenv("FILES_TEST_HOST") ?: "127.0.0.1"
     private val envDir = File(System.getenv("FILES_TEST_ENV_DIR") ?: "../../tools/test-env")
 
@@ -69,14 +80,17 @@ abstract class ServerGoneDuringTransferTest {
     @Before
     fun setUp() {
         assumeTrue("set FILES_TEST_DISRUPT=1 (stops Docker containers)", System.getenv("FILES_TEST_DISRUPT") == "1")
+        log("connecting")
         remote = connect()
         dir = "$root/gone" + System.nanoTime()
         runBlocking { remote.createDirectory(dir) }
+        log("connected, created $dir")
     }
 
     @After
     fun tearDown() {
         if (!::remote.isInitialized) return
+        log("tearing down")
         remote.close()
         runCatching { val fs = connect(); runBlocking { fs.deleteRecursivelyQuietly(dir) }; fs.close() }
     }
@@ -98,13 +112,16 @@ abstract class ServerGoneDuringTransferTest {
 
     /** Starts the server again and waits until a fresh connection can list [dir]. */
     private fun restartAndReconnect(): FileSystem {
+        log("starting $service again")
         compose("start", service)
         val deadline = System.currentTimeMillis() + 90_000
         while (true) {
             val ok = runCatching { Socket().use { it.connect(InetSocketAddress(host, port), 1000) } }.isSuccess
             if (ok) {
                 val fs = connect()
-                if (runCatching { runBlocking { fs.list(dir) } }.isSuccess) return fs
+                val listed = runCatching { runBlocking { fs.list(dir) } }
+                if (listed.isSuccess) { log("reconnected"); return fs }
+                log("not back yet: ${listed.exceptionOrNull()}")
                 fs.close()
             }
             check(System.currentTimeMillis() < deadline) { "$service did not come back" }
@@ -121,10 +138,13 @@ abstract class ServerGoneDuringTransferTest {
             ops().copy(listOf(source), targetDir, ConflictResolver { _, _ -> ConflictDecision(ConflictChoice.OVERWRITE) }) { p ->
                 if (!killed && p.doneBytes >= 2L * 1024 * 1024) {
                     killed = true
+                    log("killing $service at ${p.doneBytes} bytes")
                     compose("kill", service)
+                    log("killed, transfer continues")
                 }
             }
         }
+        log("copy ended: ${result.failures.map { it.second }}")
         assertThat(killed).isTrue()
         result.failures.map { it.second }
     }

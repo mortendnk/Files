@@ -10,6 +10,12 @@ android {
             // the servers are up (see tools/test-env and docs/TESTING.md).
             it.environment.putAll(System.getenv().filterKeys { k -> k.startsWith("FILES_TEST_") })
             it.maxHeapSize = "2g"
+            it.testLogging {
+                exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+                events("failed")
+                // The disruption tests narrate each step, so a CI log shows where they stand.
+                showStandardStreams = System.getenv("FILES_TEST_DISRUPT") == "1"
+            }
         }
     }
 }
