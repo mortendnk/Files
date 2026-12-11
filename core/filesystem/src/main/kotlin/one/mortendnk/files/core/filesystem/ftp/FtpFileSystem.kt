@@ -248,13 +248,31 @@ class FtpFileSystem(
             if (offset > 0) c.client.restartOffset = offset
             c.client.retrieveFileStream(path)
         }
+        // FTP marks the end of a download only by closing the data connection, which a dying server
+        // does too. So the end of the stream is checked: the expected size must have arrived and
+        // the server must confirm the transfer (226), or the read fails instead of a silently
+        // truncated file.
+        val expected = (entry.size - offset).coerceAtLeast(0)
         return object : FilterInputStream(raw) {
-            override fun read(): Int = io { super.read() }
-            override fun read(b: ByteArray, off: Int, len: Int): Int = io { super.read(b, off, len) }
+            private var received = 0L
+            private var verified = false
+
+            override fun read(): Int = io { super.read().also { if (it < 0) atEnd() else received++ } }
+            override fun read(b: ByteArray, off: Int, len: Int): Int = io {
+                super.read(b, off, len).also { if (it < 0) atEnd() else received += it }
+            }
+
+            private fun atEnd() {
+                if (verified) return
+                verified = true
+                if (received < expected) throw FsException.ConnectionLost(IOException("transfer ended after $received of $expected bytes"))
+                if (!conn.client.completePendingCommand()) fail(conn, path)
+            }
+
             override fun close() {
                 // Closing the data connection early makes the server answer 426; that is expected.
                 runCatching { super.close() }
-                runCatching { conn.client.completePendingCommand() }
+                if (!verified) runCatching { conn.client.completePendingCommand() }
                 conn.close()
             }
         }

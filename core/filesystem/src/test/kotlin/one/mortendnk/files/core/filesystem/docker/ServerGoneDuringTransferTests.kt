@@ -118,11 +118,14 @@ abstract class ServerGoneDuringTransferTest {
         while (true) {
             val ok = runCatching { Socket().use { it.connect(InetSocketAddress(host, port), 1000) } }.isSuccess
             if (ok) {
-                val fs = connect()
-                val listed = runCatching { runBlocking { fs.list(dir) } }
-                if (listed.isSuccess) { log("reconnected"); return fs }
-                log("not back yet: ${listed.exceptionOrNull()}")
-                fs.close()
+                // The port opens before the daemon is ready (sshd resets early connections).
+                val fs = runCatching { connect() }.onFailure { log("not back yet: $it") }.getOrNull()
+                if (fs != null) {
+                    val listed = runCatching { runBlocking { fs.list(dir) } }
+                    if (listed.isSuccess) { log("reconnected"); return fs }
+                    log("not back yet: ${listed.exceptionOrNull()}")
+                    fs.close()
+                }
             }
             check(System.currentTimeMillis() < deadline) { "$service did not come back" }
             Thread.sleep(1000)
