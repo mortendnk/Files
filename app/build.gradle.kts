@@ -124,6 +124,9 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.androidx.profileinstaller)
+    // Aligns the version profileinstaller pulls in (1.1.0) with what the test libraries need (1.2.0);
+    // the app's runtime classpath pins it strictly for the instrumented test APK.
+    implementation(libs.androidx.concurrent.futures)
     implementation(libs.kotlinx.serialization.json)
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.material3)
@@ -142,6 +145,7 @@ dependencies {
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.compose.ui.test.junit4)
+    androidTestImplementation(libs.compose.ui.test.junit4.accessibility)
     debugImplementation(libs.compose.ui.test.manifest)
 }
 
