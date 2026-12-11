@@ -184,8 +184,10 @@ class WebDavFileSystem(
     private fun parseMultistatus(requestPath: String, xml: ByteArray): List<FileEntry> {
         val factory = DocumentBuilderFactory.newInstance().apply {
             isNamespaceAware = true
-            isExpandEntityReferences = false
-            isXIncludeAware = false
+            // Android's parser throws UnsupportedOperationException for these setters (it never
+            // expands external entities or XInclude anyway); on the JVM they harden the parser.
+            runCatching { isExpandEntityReferences = false }
+            runCatching { isXIncludeAware = false }
             // No DTDs, no external entities (XXE): a malicious server must not read local files.
             runCatching { setFeature("http://apache.org/xml/features/disallow-doctype-decl", true) }
             runCatching { setFeature("http://xml.org/sax/features/external-general-entities", false) }

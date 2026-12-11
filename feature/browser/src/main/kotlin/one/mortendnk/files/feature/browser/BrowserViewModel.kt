@@ -299,6 +299,12 @@ class BrowserViewModel @Inject constructor(
             } catch (e: FsException) {
                 rawEntries = emptyList()
                 _state.update { it.copy(listing = ListingState.Error(e)) }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // A provider bug must show as an error, never as an empty folder.
+                rawEntries = emptyList()
+                _state.update { it.copy(listing = ListingState.Error(FsException.Generic(e.message ?: e.javaClass.simpleName, e))) }
             } finally {
                 if (Build.VERSION.SDK_INT >= 29) Trace.endAsyncSection(TRACE_LIST, cookie)
             }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Servers are the user's own and entered by hand. Plain "WebDAV (http)" is a protocol the user picks
+  explicitly; the connection editor warns that data and password travel unencrypted, and Basic
+  authentication over http needs a separate opt-in. Without this, Android blocks every http
+  request and the connection only shows as "lost". TLS connections are unaffected: certificates
+  are checked by the providers' own trust-on-first-use logic.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

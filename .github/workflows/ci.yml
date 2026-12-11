@@ -105,6 +105,15 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Install Android platform 37.2
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" > /dev/null
+      - name: Start test servers with the sample files (for RemoteViewerTest)
+        run: |
+          tools/test-env/up.sh
+          compose="docker compose -f tools/test-env/docker-compose.yml"
+          $compose exec -T samba mkdir -p /srv/private/fixtures
+          $compose cp core/testing/fixtures/. samba:/srv/private/fixtures/
+          $compose exec -T samba chmod -R a+rX /srv/private/fixtures
+          $compose exec -T webdav-rclone mkdir -p /data/fixtures
+          $compose cp core/testing/fixtures/. webdav-rclone:/data/fixtures/
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
@@ -115,7 +124,7 @@ jobs:
           # runs on its own first (the app is uninstalled after each run).
           script: |
             ./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=one.mortendnk.files.PermissionDeniedTest
-            ./gradlew connectedDebugAndroidTest
+            ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.filesTestServers=1
       - uses: actions/upload-artifact@v7
         if: always()
         with:
