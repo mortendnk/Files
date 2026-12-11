@@ -13,16 +13,13 @@ criterion: `docs/ACCEPTANCE.md`.
 | 6 Network UI | done — connections, host key / certificate dialogs, archive passwords |
 | 7 Viewers, editor, properties, search, archive UI | done — images, media, PDF, text/editor, tables, office quick view, EPUB, APK, fonts, hex |
 | 8 Clean up | done — overview, large files, duplicates, similar photos, unused apps |
-| 9 Polish | partly — design pass and pure black done; Baseline Profile, measured performance with 10,000+ files and a 200 % font-scale pass open |
+| 9 Polish | done — design pass, pure black, accessibility checks at 200 % font scale, Baseline Profile, 10,000-file benchmark |
 | 10 Release preparation | done except the signed release (needs the user's keystore, see README "Releasing") |
 
 ## Open points
 
-- Baseline Profile and start-up measurement (phase 9).
-- Accessibility: TalkBack walkthrough and 200 % font scale check.
-- UI-level checks of every viewer type streamed from the Docker SMB/WebDAV servers; fixtures for images,
-  audio, video, PDF and fonts under `core/testing/fixtures/` (documents are there).
-- Automated device test for the clean-up scans.
+None for 1.0.0. Worth doing later: a manual TalkBack walkthrough and benchmarks on real hardware
+(emulator numbers are in `docs/ACCEPTANCE.md`).
 
 ## Needs the user
 
