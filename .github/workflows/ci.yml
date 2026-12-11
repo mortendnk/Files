@@ -111,7 +111,11 @@ jobs:
           target: google_apis
           arch: x86_64
           disable-animations: true
-          script: ./gradlew connectedDebugAndroidTest
+          # The permission test needs a fresh install where all-files access was never granted, so it
+          # runs on its own first (the app is uninstalled after each run).
+          script: |
+            ./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=one.mortendnk.files.PermissionDeniedTest
+            ./gradlew connectedDebugAndroidTest
       - uses: actions/upload-artifact@v7
         if: always()
         with:
